@@ -314,68 +314,169 @@
   .floating a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2);font-weight:900;font-size:12.5px}
   .floating .wa{background:#1FA855}.floating .tg{background:#2A9FD8}
 
-  /* ===== THEME C: navy + gold ornament ===== */
-  :root{--ink:#0F1A3D;--ink2:#1B2A55;--muted:#5E6478;--line:#E9E2D0;--bg:#FBF8F1;--brand:#1B2F6B;--brand-soft:#EEF0F7;--gold:#C9A24A;--gold-l:#E8CF8E;--gold-d:#8F6E22;--amber:#C9A24A;--amber-soft:#F8EFD9}
-  .orn-bg{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M60 18c-14 0-20 10-15 18 4 6 13 5 13-1 0-5-6-5-6 0M60 18c14 0 20 10 15 18-4 6-13 5-13-1 0-5 6-5 6 0'/%3E%3Cpath d='M60 102c-14 0-20-10-15-18 4-6 13-5 13 1 0 5-6 5-6 0M60 102c14 0 20-10 15-18-4-6-13-5-13 1 0 5 6 5 6 0'/%3E%3Cpath d='M60 46v28M46 60h28'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Cpath d='M0 0l9 9M120 0l-9 9M0 120l9-9M120 120l-9-9'/%3E%3C/g%3E%3C/svg%3E")}
-  .band{height:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Crect width='36' height='14' fill='%23C9A24A'/%3E%3Cpath d='M0 7l6-5 6 5-6 5zM18 7c3-5 9-5 9 0s-6 5-6 1M18 7c-3-5-9-5-9 0' fill='none' stroke='%230F1A3D' stroke-width='1.6'/%3E%3C/svg%3E");background-size:36px 14px}
-  .eyebrow{color:var(--gold-d)}
-  .btn-main{background:var(--gold);color:var(--ink);box-shadow:0 8px 20px rgba(201,162,74,.28)}
-  .btn-main:hover{background:#B8913C}
-  .announce{background:#0A1230}.countdown{color:var(--gold-l)}
-  nav{background:rgba(15,26,61,.97);border-bottom:1px solid rgba(201,162,74,.35)}
-  nav .logo{color:#fff}
-  .nav-links{color:#C7CDE0}.nav-links a:hover{color:var(--gold-l)}
-  .lang{background:transparent;border-color:rgba(255,255,255,.22)}
-  .lang button{color:#C7CDE0}.lang button.on{background:var(--gold);color:var(--ink)}
-  .hero{color:#fff;padding:64px 0 56px}
-  .hero h1{color:#fff}.hero h1 em{color:var(--gold-l)}
-  .hero .lead{color:#C7CDE0}.hero .eyebrow{color:var(--gold-l)}
-  .hero .btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  /* ===== White modern + shine ===== */
+  :root{--bg:#FFFFFF;--line:#ECEEF3;--ink:#0E1A33;--muted:#5B6478;--brand:#1E3FAE;--brand-soft:#EEF2FD;--gold:#E3A72F;--shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(16,24,40,.07)}
+  body{background:#fff}
+  .hero{position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;background:radial-gradient(40% 45% at 15% 20%,rgba(30,63,174,.10),transparent 70%),radial-gradient(35% 40% at 85% 10%,rgba(242,165,22,.14),transparent 70%),radial-gradient(30% 35% at 60% 90%,rgba(120,92,224,.08),transparent 70%);pointer-events:none;z-index:-1}
+  .hero h1 em{background:linear-gradient(90deg,#1E3FAE,#5B7CFA 45%,#E3A72F 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{background:linear-gradient(90deg,var(--brand),#7B5CE0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .shine{position:relative;overflow:hidden}
+  .shine:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+  @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+  @media(prefers-reduced-motion:reduce){.shine:after{animation:none;display:none}}
   .hero-btns .cbtn{padding:14px 20px;font-size:16px;border-radius:12px}
-  .hero .stat{border-left-color:var(--gold)}.hero .stat b{color:var(--gold-l)}.hero .stat span{color:#AEB6CF}
-  .photo{background:#13224F;border:1px solid rgba(201,162,74,.4)}
-  .tag-prev{background:var(--gold)}
-  .bar i{background:var(--ink2)}
-  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-34px;position:relative;z-index:2}
+  .hero-links{margin-top:14px;font-size:14.5px;color:var(--muted)}.hero-links a{color:var(--brand);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .card{border-color:var(--line)}
+  .sched,.spirit-sec,.signup{background:#F8F9FC}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
   .s3{padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
-  .s3 .n{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--gold-l);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:18px;box-shadow:inset 0 0 0 2px var(--gold)}
+  .s3 .n{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1E3FAE,#5B7CFA);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 6px 14px rgba(30,63,174,.25)}
   .s3 b{display:block;font-size:16px}.s3 span{font-size:14px;color:var(--muted)}
-  @media(max-width:820px){.steps3{grid-template-columns:1fr;margin-top:20px}}
-  .tests{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M60 18c-14 0-20 10-15 18 4 6 13 5 13-1 0-5-6-5-6 0M60 18c14 0 20 10 15 18-4 6-13 5-13-1 0-5 6-5 6 0'/%3E%3Cpath d='M60 102c-14 0-20-10-15-18 4-6 13-5 13 1 0 5-6 5-6 0M60 102c14 0 20-10 15-18-4-6-13-5-13 1 0 5 6 5 6 0'/%3E%3Cpath d='M60 46v28M46 60h28'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Cpath d='M0 0l9 9M120 0l-9 9M0 120l9-9M120 120l-9-9'/%3E%3C/g%3E%3C/svg%3E")}
-  .tests .eyebrow{color:var(--gold-l)}
-  .summary{background:var(--ink)}.summary .btn{background:var(--gold)}
-  .m-head{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M60 18c-14 0-20 10-15 18 4 6 13 5 13-1 0-5-6-5-6 0M60 18c14 0 20 10 15 18-4 6-13 5-13-1 0-5 6-5 6 0'/%3E%3Cpath d='M60 102c-14 0-20-10-15-18 4-6 13-5 13 1 0 5-6 5-6 0M60 102c14 0 20-10 15-18-4-6-13-5-13 1 0 5 6 5 6 0'/%3E%3Cpath d='M60 46v28M46 60h28'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Cpath d='M0 0l9 9M120 0l-9 9M0 120l9-9M120 120l-9-9'/%3E%3C/g%3E%3C/svg%3E")}
-  .m-steps i.done{background:var(--gold)}
-  .avatar{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M60 18c-14 0-20 10-15 18 4 6 13 5 13-1 0-5-6-5-6 0M60 18c14 0 20 10 15 18-4 6-13 5-13-1 0-5 6-5 6 0'/%3E%3Cpath d='M60 102c-14 0-20-10-15-18 4-6 13-5 13 1 0 5-6 5-6 0M60 102c14 0 20-10 15-18-4-6-13-5-13 1 0 5 6 5 6 0'/%3E%3Cpath d='M60 46v28M46 60h28'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Cpath d='M0 0l9 9M120 0l-9 9M0 120l9-9M120 120l-9-9'/%3E%3C/g%3E%3C/svg%3E");color:var(--gold-l)}
-  .cert .seal{background:var(--gold)}
-  .get b{color:var(--gold-d)}
-  .medal-card.t5{border-color:var(--gold);background:linear-gradient(180deg,#FBF3DE,#fff)}
-  .prize.p1{border-color:var(--gold);background:linear-gradient(160deg,#FBF3DE,#fff)}
-  .plan.pop{border-color:var(--gold)}
-  .badge{background:var(--brand-soft);color:var(--brand)}
-  .plan.int .badge,.ex,.fire{background:var(--amber-soft);color:var(--gold-d)}
-  summary:after{color:var(--gold-d)}
-  footer{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M60 18c-14 0-20 10-15 18 4 6 13 5 13-1 0-5-6-5-6 0M60 18c14 0 20 10 15 18-4 6-13 5-13-1 0-5 6-5 6 0'/%3E%3Cpath d='M60 102c-14 0-20-10-15-18 4-6 13-5 13 1 0 5-6 5-6 0M60 102c14 0 20-10 15-18-4-6-13-5-13 1 0 5 6 5 6 0'/%3E%3Cpath d='M60 46v28M46 60h28'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Cpath d='M0 0l9 9M120 0l-9 9M0 120l9-9M120 120l-9-9'/%3E%3C/g%3E%3C/svg%3E")}
-  .hero .dash{color:var(--ink)}
+  @media(max-width:820px){.steps3{grid-template-columns:1fr}}
+  .medal-card svg{width:124px;height:124px;filter:drop-shadow(0 12px 18px rgba(16,24,40,.18));transition:transform .25s}
+  .medal-card:hover svg{transform:translateY(-4px) scale(1.04)}
+  .medal-card b{font-size:17px;margin-top:4px}
+  .medal-card.t5{border:1.5px solid #CBBEF5;background:linear-gradient(180deg,#F6F2FF,#fff)}
+  .medal-card:not(:last-child):after{top:78px}
+  td svg.mini{width:32px;height:32px;filter:drop-shadow(0 3px 5px rgba(16,24,40,.18));vertical-align:middle;margin-right:8px}
   .mbar{display:none}
   @media(max-width:760px){
     .floating{display:none}
     body{padding-bottom:74px}
-    .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(15,26,61,.97);border-top:1px solid rgba(201,162,74,.45)}
-    .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:12px;font-weight:800;font-size:15px;color:#fff}
-    .mbar .go{background:var(--gold);color:var(--ink)}.mbar .wa{background:#1FA855}.mbar .tg{background:#2A9FD8}
+    .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(16,24,40,.08)}
+    .mbar a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;font-weight:800;font-size:15px;color:#fff}
+    .mbar .go{background:var(--brand)}.mbar .wa{background:#1FA855}.mbar .tg{background:#2A9FD8}
   }
 
-  /* ===== American college variant ===== */
-  :root{--ink:#0B1F44;--ink2:#14306A;--gold:#C8A24B;--gold-l:#E9D39A;--gold-d:#8E6B1F;--red:#B22234;--bg:#F8F7F3}
-  .hero.orn-bg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23FFFFFF' opacity='.07'%3E%3Cpath d='M22 10l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z'/%3E%3Cpath d='M67 55l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z'/%3E%3C/g%3E%3C/svg%3E")}
-  .band.us{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14'%3E%3Crect width='10' height='14' fill='%23B22234'/%3E%3Crect y='4.67' width='10' height='4.67' fill='%23FFFFFF'/%3E%3C/svg%3E");background-size:10px 14px}
-  .hero h1{font-family:Georgia,'Times New Roman',serif}
-  .s3 .n{box-shadow:inset 0 0 0 2px var(--red);color:#fff;background:var(--red)}
+  /* icons + light hero panel */
+  svg.i{width:22px;height:22px;display:block}
+  .ic{color:var(--brand)}
+  .hw .ic,.skill .ic,.lstep .ic{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#EEF2FD,#F4EFFF);display:grid;place-items:center;font-size:0}
+  .skill .ic,.lstep .ic{margin-bottom:12px}.skill .ic{margin-left:auto;margin-right:auto}
+  .hw.first .ic{background:rgba(255,255,255,.12);color:#fff}
+  .get b svg.i{width:30px;height:30px;margin:0 auto 6px;color:var(--brand)}
+  .prize .medal{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#1E3FAE,#5B7CFA);color:#fff;box-shadow:0 8px 18px rgba(30,63,174,.25)}
+  .prize.p1 .medal{background:linear-gradient(135deg,#F6C453,#C98A12);box-shadow:0 8px 18px rgba(201,138,18,.3)}
+  .prize .medal svg.i{width:26px;height:26px}
+  .nom span:first-child{color:var(--brand)}
+  .lock span:first-child svg.i{color:#F6C453}
+  .cert .seal{color:#fff;background:linear-gradient(135deg,#F6C453,#C98A12)}
+  .cert .seal svg.i{width:20px;height:20px}
+  .fire{display:inline-flex;align-items:center;gap:4px}.fire svg.i{width:15px;height:15px}
+  th svg.i{width:16px;height:16px;color:#E8590C}
+  .rk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;color:#fff}
+  .rk.r1{background:linear-gradient(135deg,#F6C453,#C98A12)}.rk.r2{background:linear-gradient(135deg,#DCE2EC,#7D8AA0)}.rk.r3{background:linear-gradient(135deg,#E3A574,#8A4B22)}
+  .photo{background:linear-gradient(140deg,#EEF2FD 0%,#F5F0FF 55%,#FFF5E3 100%);border:1px solid #E6E9F2}
+  .photo .glow{position:absolute;inset:0}
+  .photo .glow:before{content:"";position:absolute;width:320px;height:320px;right:-60px;top:-80px;background:radial-gradient(circle,rgba(123,92,224,.25),transparent 65%)}
+  .photo .glow:after{content:"";position:absolute;width:280px;height:280px;left:-60px;top:40px;background:radial-gradient(circle,rgba(30,63,174,.18),transparent 65%)}
+  .fb{position:absolute;filter:drop-shadow(0 14px 22px rgba(16,24,40,.22));animation:float 6s ease-in-out infinite}
+  .fb1{width:150px;height:150px;left:50%;top:42px;margin-left:-75px;z-index:2}
+  .fb2{width:96px;height:96px;left:16%;top:82px;animation-delay:-2s}
+  .fb3{width:96px;height:96px;right:16%;top:82px;animation-delay:-4s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @media(prefers-reduced-motion:reduce){.fb{animation:none}}
+  .tag-prev{background:#fff;color:var(--ink);box-shadow:0 4px 12px rgba(16,24,40,.08)}
+
+  /* cute mascots, no badge background */
+  .photo{background:#fff;border:1px solid var(--line)}
+  .fb{filter:drop-shadow(0 10px 16px rgba(16,24,40,.12))}
+  .fb1{width:170px;height:170px;left:auto;right:14%;margin-left:0;top:34px}
+  .fb2{width:130px;height:150px;left:14%;top:46px}
+  .medal-card svg{filter:drop-shadow(0 8px 12px rgba(16,24,40,.10))}
+  td svg.mini{width:34px;height:34px;filter:none;background:none;border-radius:0}
+  .tag-prev{cursor:pointer}
+
+  /* ===== intro video player ===== */
+.tv-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:#fff;overflow:hidden;font-family:Manrope,Inter,system-ui,sans-serif;color:#0E1A33}
+.tv-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 90% 0%,rgba(30,63,174,.08),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(227,167,47,.10),transparent 70%)}
+.tv-s{position:absolute;inset:0;padding:70px 90px;display:flex;flex-direction:column}
+.tv-s h1,.tv-s h2{font-family:Fraunces,Lora,Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+.tv-s h1{font-size:70px}.tv-s h1 em{font-style:italic;color:#1E3FAE}
+.tv-s h2{font-size:54px;text-align:center;margin:10px 0 34px}.tv-s h2.l{text-align:left;margin-bottom:12px}
+.tv-s p{font-size:24px;color:#5B6478;line-height:1.4}.tv-s p.c{text-align:center}
+.tv-eb{font-size:16px;font-weight:800;letter-spacing:.18em;color:#1E3FAE}.tv-eb.c{text-align:center}
+.tv-title{flex-direction:row;align-items:center;gap:40px}.tv-l{flex:1.2}.tv-r{flex:1;height:100%;display:flex;align-items:flex-end;padding-bottom:40px}
+.tv-l h1{margin:18px 0 22px}.tv-rule{height:4px;background:linear-gradient(90deg,#1E3FAE,#E3A72F);border-radius:4px;margin-top:30px;width:0}
+.tv-ladder{display:flex;gap:16px;align-items:flex-end;width:100%}
+.tv-step{flex:1;border-radius:16px 16px 6px 6px;background:#EEF2FD;display:flex;flex-direction:column;justify-content:flex-start;padding:16px;opacity:0}
+.tv-step b{font-family:Fraunces,Lora,serif;font-size:34px;color:#1E3FAE}.tv-step span{font-size:15px;font-weight:700;color:#5B6478}
+.tv-step.on{background:linear-gradient(160deg,#1E3FAE,#3B5BDB)}.tv-step.on b,.tv-step.on span{color:#fff}
+.tv-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1}
+.tv-col,.tv-goal{background:#fff;border:1px solid #ECEEF3;border-radius:22px;padding:26px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 16px 36px rgba(16,24,40,.08);position:relative;opacity:0}
+.tv-n{position:absolute;top:20px;right:24px;font-family:Fraunces,Lora,serif;font-size:44px;font-weight:700;color:#E8ECF6}
+.tv-ic{width:54px;height:54px;border-radius:16px;background:#EEF2FD;color:#1E3FAE;display:grid;place-items:center;margin-bottom:14px}
+.tv-col h3,.tv-goal h3{font-size:26px;font-weight:800;margin-bottom:6px}.tv-col p,.tv-goal p{font-size:18px}
+.tv-slide{margin-top:18px;border-radius:14px;background:#0E1A33;color:#fff;padding:18px 20px}
+.tv-slide small{display:block;font-size:13px;color:#AEB6CF;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tv-slide b{display:block;font-family:Fraunces,Lora,serif;font-size:30px;margin:4px 0}.tv-slide i{color:#E8CF8E;font-size:18px}
+.tv-bub{margin-top:14px;padding:12px 16px;border-radius:16px;font-size:18px;font-weight:700;opacity:0;width:max-content;max-width:100%}
+.tv-bub.q{background:#EEF2FD;color:#1E3FAE;border-bottom-left-radius:4px}.tv-bub.a{background:#0E1A33;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.tv-tk{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;padding:10px 0;border-top:1px solid #ECEEF3}
+.tv-tk span{width:24px;height:24px;border-radius:7px;border:2px solid #D5DAE5;flex-shrink:0;transition:none}
+.tv-tk span.on{background:#12A37F;border-color:#12A37F;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E");background-size:16px;background-position:center;background-repeat:no-repeat}
+.tv-col .tv-tk:first-of-type{margin-top:14px}
+.tv-plat{flex-direction:row;align-items:center;gap:40px}.tv-plat .n{flex:.8}
+.tv-win{flex:1.4;background:#fff;border:1px solid #E3E7F0;border-radius:18px;box-shadow:0 30px 60px rgba(16,24,40,.16);overflow:hidden;opacity:0}
+.tv-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#F4F6FA;border-bottom:1px solid #E3E7F0}
+.tv-bar i{width:11px;height:11px;border-radius:50%;background:#E3E7F0}.tv-bar i:nth-child(1){background:#FF6159}.tv-bar i:nth-child(2){background:#FFBD2E}.tv-bar i:nth-child(3){background:#28C941}
+.tv-bar span{margin-left:14px;font-size:13px;color:#8A92A6;font-weight:700}
+.tv-dash{padding:22px;background:#F7F8FB}
+.tv-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}.tv-top b{font-family:Fraunces,Lora,serif;font-size:26px;margin-right:auto}
+.tv-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid #ECEEF3;font-weight:800;font-size:14px}
+.tv-pill.f{background:#FFF4DC;color:#8A5A00}.tv-pill em{font-style:normal}
+.tv-cardrow{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.tv-card{background:#fff;border:1px solid #ECEEF3;border-radius:14px;padding:16px;position:relative}
+.tv-card small{font-size:13px;font-weight:800;color:#5B3FD1;letter-spacing:.06em;text-transform:uppercase}
+.tv-pb{height:12px;border-radius:99px;background:#EDEAF8;overflow:hidden;margin:10px 0 14px}.tv-pb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5B7CFA,#7B5CE0)}
+.tv-pb.s{height:7px;margin:4px 0 8px;background:#EEF0F5}.tv-pb.s i{background:#1E3FAE}
+.tv-sk span{font-size:14px;font-weight:700}
+.tv-card .tv-tk{font-size:15px;padding:8px 0}.tv-card .tv-tk span{width:20px;height:20px}
+.tv-plus{position:absolute;right:14px;top:12px;background:#FFF4DC;color:#8A5A00;font-weight:800;border-radius:99px;padding:4px 10px;opacity:0}
+.tv-goals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tv-track{display:flex;align-items:center;gap:16px;margin-top:44px;opacity:0;font-family:Fraunces,Lora,serif;font-size:30px;font-weight:700;color:#1E3FAE}
+.tv-track .tv-pb{flex:1;height:14px;margin:0;background:#EEF0F5}.tv-track .tv-pb i{background:linear-gradient(90deg,#1E3FAE,#E3A72F)}
+.tv-teach{align-items:center;justify-content:center}
+.tv-av{width:110px;height:110px;border-radius:30px;background:linear-gradient(140deg,#1E3FAE,#0E1A33);color:#fff;display:grid;place-items:center;font-family:Fraunces,Lora,serif;font-size:56px;margin-bottom:18px;opacity:0}
+.tv-teach h2{margin:10px 0 8px}
+.tv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px;width:100%}
+.tv-stats>div{border-left:4px solid #E3A72F;padding:6px 0 6px 18px;opacity:0}.tv-stats b{display:block;font-family:Fraunces,Lora,serif;font-size:46px;color:#0E1A33}.tv-stats em{font-style:normal}.tv-stats span{font-size:17px;color:#5B6478;font-weight:700}
+.tv-cta{align-items:center;justify-content:center;text-align:center}
+.tv-logo{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;opacity:0}.tv-logo svg{width:64px;height:64px}
+.tv-cta h2{margin:30px 0 20px}
+.tv-off{background:#FFF4DC;color:#8A5A00;font-weight:800;font-size:26px;padding:14px 28px;border-radius:99px;opacity:0}
+.tv-btns{display:flex;gap:18px;margin:34px 0 18px}.tv-b{color:#fff;font-weight:800;font-size:24px;padding:18px 30px;border-radius:16px;opacity:0}.tv-b.wa{background:#1FA855}.tv-b.tg{background:#2A9FD8}
+
+  .hero .wrap{align-items:center}
+  .vplayer{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 48px rgba(16,24,40,.12)}
+  .vp-screen{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:#fff}
+  .vp-big{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:none;background:rgba(14,26,51,.88);color:#fff;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(14,26,51,.35)}
+  .vp-big svg{width:34px;height:34px;margin-left:4px}
+  .vplayer.paused .vp-big{display:grid}
+  .vp-ctrl{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+  .vp-pp{width:44px;height:44px;border-radius:12px;border:none;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;cursor:pointer}
+  .vp-pp svg{width:20px;height:20px}.vp-pp .ic-play{display:none}.vplayer.paused .vp-pp .ic-play{display:block}.vplayer.paused .vp-pp .ic-pause{display:none}
+  .vp-prog{flex:1;height:6px;border-radius:99px;background:#EEF0F5;cursor:pointer;position:relative}.vp-prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--brand)}
+  .vp-time{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:82px;text-align:right}
+  /* ===== separate pages ===== */
+  .pg-off{display:none!important}
+  .mnav{display:none}
+  @media(max-width:980px){.mnav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:49;scrollbar-width:none}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex-shrink:0;padding:9px 14px;border-radius:99px;font-weight:800;font-size:14px;color:var(--muted);background:#F4F6FA;min-height:40px;display:flex;align-items:center}
+    .mnav a.on{background:var(--ink);color:#fff}}
+  @media(max-width:760px){.hero-btns .cbtn{display:none}}
+  .nav-links a,.logo .brand{white-space:nowrap}
+  .nav-links{gap:22px}
+  .hero h1 em{background:linear-gradient(90deg,#1E3FAE,#4B6BE8 50%,#B7791F 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links a.on{color:var(--brand)}
+  .pg-next{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  
   <symbol id="medal" viewBox="0 0 120 120">
     <circle cx="60" cy="60" r="57" fill="var(--md)"/>
     <circle cx="60" cy="60" r="57" fill="none" stroke="var(--ml)" stroke-width="3"/>
@@ -397,7 +498,7 @@
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span data-ru="🎉 Запишитесь на этой неделе — скидка <b class='pct'></b> на первый месяц · до воскресенья, 6 декабря" data-ky="🎉 Ушул жумада катталыңыз — биринчи айга <b class='pct'></b> арзандатуу · 6-декабрь, жекшембиге чейин">🎉 Sign up this week — <b class="pct"></b> off your first month · until Sunday, 6 December</span>
+    <span data-ru="Запишитесь на этой неделе — скидка <b class='pct'></b> на первый месяц · до воскресенья, 6 декабря" data-ky="Ушул жумада катталыңыз — биринчи айга <b class='pct'></b> арзандатуу · 6-декабрь, жекшембиге чейин">Sign up this week — <b class="pct"></b> off your first month · until Sunday, 6 December</span>
     <span class="countdown"><span data-ru="Осталось:" data-ky="Калды:">Ends in:</span> <b id="cdD">0</b><b id="cdH">00</b><b id="cdM">00</b></span>
   </div>
 </div>
@@ -405,66 +506,51 @@
 <nav>
   <div class="wrap">
     <a href="#top" class="logo">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1B2A55" stroke="#C9A24A" stroke-width="1.5"/><path d="M8 28c7-1 12-6 15-14 1 6-2 11-6 14 5-1 9-5 11-10 1 7-4 13-12 14-4 .5-7-1-8-4z" fill="#F2A516"/><path d="M14 30c5-1 10-3 13-8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0E1A33"/><path d="M8 28c7-1 12-6 15-14 1 6-2 11-6 14 5-1 9-5 11-10 1 7-4 13-12 14-4 .5-7-1-8-4z" fill="#F2A516"/><path d="M14 30c5-1 10-3 13-8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>
       <span class="brand">Tulpar English</span>
     </a>
     <div class="nav-links">
-      <a href="#plans" data-ru="Тарифы" data-ky="Тарифтер">Plans</a>
-      <a href="#schedule" data-ru="Расписание" data-ky="Жадыбал">Schedule</a>
-      <a href="#program" data-ru="Программа" data-ky="Программа">Program</a>
-      <a href="#tests" data-ru="Тесты" data-ky="Тесттер">Level tests</a>
-      <a href="#ranking" data-ru="Рейтинг" data-ky="Рейтинг">Ranking</a>
-      <a href="#teacher" data-ru="Преподаватель" data-ky="Мугалим">Teacher</a>
-      <a href="#faq" data-ru="Вопросы" data-ky="Суроолор">FAQ</a>
+      <a href="#top" data-nav="home" data-ru="Главная" data-ky="Башкы бет">Home</a>
+      <a href="#plans" data-nav="plans" data-ru="Тарифы" data-ky="Тарифтер">Plans</a>
+      <a href="#program" data-nav="program" data-ru="Программа" data-ky="Программа">Program</a>
+      <a href="#tests" data-nav="tests" data-ru="Тест" data-ky="Тест">Level test</a>
+      <a href="platform.html" data-ru="Платформа" data-ky="Платформа">Platform</a>
+      <a href="#faq" data-nav="signup" data-ru="Вопросы" data-ky="Суроолор">FAQ</a>
     </div>
     <div class="nav-right">
-      <div class="lang"><button class="on" data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="ky">KG</button></div>
+      <div class="lang"><button data-lang="ky">KG</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
       <a href="#signup" id="navSign" class="btn btn-main" style="background:#1FA855" data-ru="Записаться" data-ky="Катталуу">Sign up</a>
     </div>
   </div>
 </nav>
+<div class="mnav" aria-label="Pages">
+  <a href="#top" data-nav="home" data-ru="Главная" data-ky="Башкы бет">Home</a>
+  <a href="#plans" data-nav="plans" data-ru="Тарифы" data-ky="Тарифтер">Plans</a>
+  <a href="#program" data-nav="program" data-ru="Программа" data-ky="Программа">Program</a>
+  <a href="#tests" data-nav="tests" data-ru="Тест" data-ky="Тест">Test</a>
+  <a href="platform.html" data-ru="Платформа" data-ky="Платформа">Platform</a>
+  <a href="#faq" data-nav="signup" data-ru="Вопросы" data-ky="Суроолор">FAQ</a>
+</div>
 
 <!-- HERO -->
-<header class="hero orn-bg" id="top">
+<header class="hero" id="top">
   <div class="wrap">
     <div>
       <span class="eyebrow" data-ru="Онлайн-курс английского · Кыргызстан" data-ky="Онлайн англис тили курсу · Кыргызстан">Online English course · Kyrgyzstan</span>
       <h1 data-ru="Говорите по-английски уверенно — <em>с нуля до Intermediate</em>" data-ky="Англисче ишенимдүү сүйлөңүз — <em>нөлдөн Intermediate деңгээлине чейин</em>">Speak English with confidence — <em>from zero to Intermediate</em></h1>
       <p class="lead" data-ru="Личное собеседование, своя программа для каждого ученика, ежедневные темы и тесты, домашние задания, рейтинг и прогресс, который видно." data-ky="Жеке маек, ар бир окуучуга өзүнчө программа, күнүмдүк темалар жана тесттер, үй тапшырмалары, рейтинг жана көрүнгөн өсүш.">A personal interview, a structure made for each student, daily themes and tests, homework, ranking and progress you can see.</p>
       <div class="hero-btns">
-        <a href="#signup" class="btn btn-main" data-ru="Записаться →" data-ky="Катталуу →">Sign up →</a>
+        <a href="#signup" class="btn btn-main shine" data-ru="Записаться →" data-ky="Катталуу →">Sign up →</a>
         <a class="cbtn wa" id="heroWA" target="_blank" rel="noopener">WhatsApp</a>
         <a class="cbtn tg" id="heroTG" target="_blank" rel="noopener">Telegram</a>
       </div>
-      <p style="margin-top:14px;font-size:14.5px;color:#AEB6CF"><a href="#plans" style="color:#E8CF8E;font-weight:800;text-decoration:underline" data-ru="Тарифы и цены" data-ky="Тарифтер жана баалар">Plans and prices</a> · <a href="#tests" style="color:#E8CF8E;font-weight:800;text-decoration:underline" data-ru="Тест уровня" data-ky="Деңгээл тести">Level test</a></p>
+      <p class="hero-links"><a href="#plans" data-ru="Тарифы и цены" data-ky="Тарифтер жана баалар">Plans and prices</a> · <a href="#tests" data-ru="Тест уровня" data-ky="Деңгээл тести">Level test</a></p>
     </div>
-    <div class="photo hero-photo">
-      <svg class="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="600" height="460" fill="#0B1F44"/>
-  <g fill="#fff" opacity=".08"><path id="st" d="M60 40l4 9 10 .8-7.6 6.5 2.4 9.7-8.8-5.4-8.8 5.4 2.4-9.7L46 49.8l10-.8z"/><use href="#st" x="120" y="40"/><use href="#st" x="400" y="10"/><use href="#st" x="470" y="90"/><use href="#st" x="20" y="300"/><use href="#st" x="460" y="320"/></g>
-  <g transform="translate(114,-17) scale(.62)">
-    <path d="M300 60 L410 100 L410 200 C410 270 360 310 300 335 C240 310 190 270 190 200 L190 100 Z" fill="#14306A" stroke="#C8A24B" stroke-width="4"/>
-    <path d="M300 76 L396 111 L396 200 C396 262 352 297 300 319 C248 297 204 262 204 200 L204 111 Z" fill="none" stroke="#C8A24B" stroke-width="1.2" opacity=".6"/>
-    <rect x="204" y="128" width="192" height="46" fill="#B22234"/>
-    <g fill="#fff"><rect x="204" y="137" width="192" height="6"/><rect x="204" y="152" width="192" height="6"/></g>
-    <text x="300" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="66" font-weight="700" fill="#E9D39A">TE</text>
-    <g fill="#E9D39A"><path d="M262 103l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z"/><path d="M300 96l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z"/><path d="M338 103l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z"/></g>
-    <g fill="none" stroke="#C8A24B" stroke-width="3" stroke-linecap="round"><path d="M180 300c-30-30-38-80-20-120"/><path d="M420 300c30-30 38-80 20-120"/></g>
-    <g fill="#C8A24B"><ellipse cx="168" cy="200" rx="6" ry="13" transform="rotate(-25 168 200)"/><ellipse cx="166" cy="235" rx="6" ry="13" transform="rotate(-45 166 235)"/><ellipse cx="174" cy="268" rx="6" ry="13" transform="rotate(-60 174 268)"/><ellipse cx="432" cy="200" rx="6" ry="13" transform="rotate(25 432 200)"/><ellipse cx="434" cy="235" rx="6" ry="13" transform="rotate(45 434 235)"/><ellipse cx="426" cy="268" rx="6" ry="13" transform="rotate(60 426 268)"/></g>
-    <path d="M200 340 L400 340 L388 362 L400 384 L200 384 L212 362 Z" fill="#B22234"/>
-    <text x="300" y="368" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="4" fill="#fff">TULPAR ENGLISH</text>
-  </g>
-</svg>
-      <span class="tag-prev" data-ru="Так выглядит платформа" data-ky="Платформа ушундай көрүнөт">Platform preview</span>
-      <div class="dash">
-        <div class="dash-top">
-          <div><b>Aibek</b> <small>Pre-Intermediate · 1 840 pts</small></div>
-          <span class="fire">🔥 12</span>
-        </div>
-        <div class="mrow"><span data-ru="Разговорная речь" data-ky="Сүйлөө">Speaking</span><span>72%</span></div><div class="bar"><i style="width:72%"></i></div>
-        <div class="mrow"><span data-ru="Посещаемость" data-ky="Катышуу">Attendance</span><span>95%</span></div><div class="bar g"><i style="width:95%"></i></div>
-        <div class="mrow"><span data-ru="Домашние задания" data-ky="Үй тапшырмалары">Homework</span><span>18 / 20</span></div><div class="bar a"><i style="width:90%"></i></div>
-      </div>
+    <div class="vplayer" id="vplayer">
+      <div class="vp-screen" id="vpScreen"><div class="tv-stage" id="tvStage"></div>
+        <button class="vp-big" id="vpBig" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
+      <div class="vp-ctrl"><button class="vp-pp" id="vpPP" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+        <div class="vp-prog" id="vpProg"><i></i></div><span class="vp-time" id="vpTime">0:00 / 0:30</span></div>
     </div>
   </div>
   <div class="wrap" style="display:block">
@@ -477,8 +563,7 @@
     </div>
   </div>
 </header>
-<div class="band us"></div>
-<div class="wrap">
+<div class="wrap" id="steps">
   <div class="steps3">
     <div class="card s3"><div class="n">1</div><div><b data-ru="Напишите учителю" data-ky="Мугалимге жазыңыз">Text the teacher</b><span data-ru="WhatsApp, Telegram или форма — 1 минута" data-ky="WhatsApp, Telegram же форма — 1 мүнөт">WhatsApp, Telegram or the form — 1 minute</span></div></div>
     <div class="card s3"><div class="n">2</div><div><b data-ru="Короткое собеседование" data-ky="Кыска маек">Short interview</b><span data-ru="Узнаём уровень, цель и удобное время" data-ky="Деңгээл, максат жана ыңгайлуу убакыт">We find your level, goal and best time</span></div></div>
@@ -536,7 +621,7 @@
         <a href="#schedule" class="btn btn-main pick-plan" data-plan="individual" data-ru="Выбрать время →" data-ky="Убакыт тандоо →">Choose a time →</a>
       </div>
     </div>
-    <p class="pay" data-ru="💳 Оплата раз в месяц: MBank, O!Dengi или наличными. Из-за рубежа — в долларах." data-ky="💳 Айына бир жолу төлөйсүз: MBank, O!Dengi же накталай. Чет өлкөдөн — долларда.">💳 Pay once a month: MBank, O!Dengi or cash. From abroad — in US dollars.</p>
+    <p class="pay" data-ru="Оплата раз в месяц: MBank, O!Dengi или наличными. Из-за рубежа — в долларах." data-ky="Айына бир жолу төлөйсүз: MBank, O!Dengi же накталай. Чет өлкөдөн — долларда.">Pay once a month: MBank, O!Dengi or cash. From abroad — in US dollars.</p>
   </div>
 </section>
 
@@ -581,14 +666,14 @@
     <h2 data-ru="Своя структура для каждого ученика" data-ky="Ар бир окуучуга өзүнчө түзүлүш">A special structure for every student</h2>
     <p class="lead" data-ru="Уроки помогают достичь конкретной цели: говорить свободно, сдать экзамен, учиться или работать на английском." data-ky="Сабактар белгилүү бир максатка жетүүгө жардам берет: эркин сүйлөө, экзамен тапшыруу, англисче окуу же иштөө.">Lessons help each student reach a real goal: speak freely, pass an exam, study or work in English.</p>
     <div class="how">
-      <div class="card hw first"><div class="ic">🤝</div><h3 data-ru="1. Личное собеседование" data-ky="1. Жеке маек">1. Personal interview</h3><p data-ru="Первая встреча — не пробный урок, а беседа: узнаём уровень и цели, обсуждаем каждый урок и время." data-ky="Биринчи жолугушуу — сынак сабак эмес, маек: деңгээлди жана максатты аныктап, ар бир сабакты жана убакытты талкуулайбыз.">The first meeting is not a trial lesson — it's a talk: we find your level and goals and plan your lessons and time.</p></div>
-      <div class="card hw"><div class="ic">🧭</div><h3 data-ru="2. Ваша структура" data-ky="2. Сиздин түзүлүш">2. Your structure</h3><p data-ru="План уроков по уровню, возрасту и интересам: игры для детей, челленджи для подростков, реальная жизнь для взрослых." data-ky="Деңгээлге, куракка жана кызыкчылыкка жараша план: балдарга оюндар, өспүрүмдөргө челлендждер, чоңдорго реалдуу жашоо.">A plan by level, age and interests: games for kids, challenges for teens, real life for adults.</p></div>
-      <div class="card hw"><div class="ic">📚</div><h3 data-ru="3. Тема дня и тесты" data-ky="3. Күндүн темасы жана тесттер">3. Daily theme and tests</h3><p data-ru="Каждый день — новая тема, её разбор и короткий тест, чтобы закрепить знания." data-ky="Күн сайын — жаңы тема, аны талдоо жана билимди бекемдөө үчүн кыска тест.">Every day: a new theme, its analysis and a short test to make it stick.</p></div>
-      <div class="card hw"><div class="ic">🎤</div><h3 data-ru="4. Презентации и разговор" data-ky="4. Презентациялар жана сүйлөшүү">4. Presentations and speaking</h3><p data-ru="Учимся делать презентации и свободно говорить — с поддержкой, без страха ошибок." data-ky="Презентация жасаганды жана эркин сүйлөгөндү үйрөнөбүз — колдоо менен, катадан коркпой.">Students learn to give presentations and speak freely — with support and no fear of mistakes.</p></div>
-      <div class="card hw"><div class="ic">📖</div><h3 data-ru="5. Книги и материалы" data-ky="5. Китептер жана материалдар">5. Books and materials</h3><p data-ru="Все книги и материалы курса включены в стоимость." data-ky="Курстун бардык китептери жана материалдары баасына кирет.">All books and course materials are included in the price.</p></div>
-      <div class="card hw"><div class="ic">📝</div><h3 data-ru="6. Онлайн-домашка" data-ky="6. Онлайн үй тапшырма">6. Online homework</h3><p data-ru="Интерактивная миссия каждый день. Каждое задание — баллы для рейтинга и призов." data-ky="Күн сайын интерактивдүү миссия. Ар бир тапшырма — рейтинг жана сыйлык үчүн упай.">An interactive mission every day. Every task gives points for the ranking and prizes.</p></div>
-      <div class="card hw"><div class="ic">🔁</div><h3 data-ru="7. Пропустили урок?" data-ky="7. Сабакты калтырдыңызбы?">7. Missed a lesson?</h3><p data-ru="Если есть уважительная причина, ментор или сама мисс Назима проведёт урок по вашей структуре." data-ky="Жүйөлүү себеп болсо, ментор же Назима эже өзү сиздин түзүлүш боюнча сабак өтөт.">With a good reason, a mentor or Ms. Nazima herself will lead a make-up lesson based on your structure.</p></div>
-      <div class="card hw"><div class="ic">💬</div><h3 data-ru="8. Поддержка" data-ky="8. Колдоо">8. Support</h3><p data-ru="Вопросы в WhatsApp или Telegram между уроками — помогаем и подсказываем, как расти." data-ky="Сабактардын ортосунда WhatsApp же Telegram аркылуу суроо бериңиз — жардам берип, кантип өсүүнү көрсөтөбүз.">Ask questions on WhatsApp or Telegram between lessons — we help you keep improving.</p></div>
+      <div class="card hw first"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 2.2 5 5.5"/></svg></div><h3 data-ru="1. Личное собеседование" data-ky="1. Жеке маек">1. Personal interview</h3><p data-ru="Первая встреча — не пробный урок, а беседа: узнаём уровень и цели, обсуждаем каждый урок и время." data-ky="Биринчи жолугушуу — сынак сабак эмес, маек: деңгээлди жана максатты аныктап, ар бир сабакты жана убакытты талкуулайбыз.">The first meeting is not a trial lesson — it's a talk: we find your level and goals and plan your lessons and time.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h3 data-ru="2. Ваша структура" data-ky="2. Сиздин түзүлүш">2. Your structure</h3><p data-ru="План уроков по уровню, возрасту и интересам: игры для детей, челленджи для подростков, реальная жизнь для взрослых." data-ky="Деңгээлге, куракка жана кызыкчылыкка жараша план: балдарга оюндар, өспүрүмдөргө челлендждер, чоңдорго реалдуу жашоо.">A plan by level, age and interests: games for kids, challenges for teens, real life for adults.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3 data-ru="3. Тема дня и тесты" data-ky="3. Күндүн темасы жана тесттер">3. Daily theme and tests</h3><p data-ru="Каждый день — новая тема, её разбор и короткий тест, чтобы закрепить знания." data-ky="Күн сайын — жаңы тема, аны талдоо жана билимди бекемдөө үчүн кыска тест.">Every day: a new theme, its analysis and a short test to make it stick.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3 data-ru="4. Презентации и разговор" data-ky="4. Презентациялар жана сүйлөшүү">4. Presentations and speaking</h3><p data-ru="Учимся делать презентации и свободно говорить — с поддержкой, без страха ошибок." data-ky="Презентация жасаганды жана эркин сүйлөгөндү үйрөнөбүз — колдоо менен, катадан коркпой.">Students learn to give presentations and speak freely — with support and no fear of mistakes.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></div><h3 data-ru="5. Книги и материалы" data-ky="5. Китептер жана материалдар">5. Books and materials</h3><p data-ru="Все книги и материалы курса включены в стоимость." data-ky="Курстун бардык китептери жана материалдары баасына кирет.">All books and course materials are included in the price.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></div><h3 data-ru="6. Онлайн-домашка" data-ky="6. Онлайн үй тапшырма">6. Online homework</h3><p data-ru="Интерактивная миссия каждый день. Каждое задание — баллы для рейтинга и призов." data-ky="Күн сайын интерактивдүү миссия. Ар бир тапшырма — рейтинг жана сыйлык үчүн упай.">An interactive mission every day. Every task gives points for the ranking and prizes.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-15-3M4 4v4h4M4 13a8 8 0 0 0 15 3M20 20v-4h-4"/></svg></div><h3 data-ru="7. Пропустили урок?" data-ky="7. Сабакты калтырдыңызбы?">7. Missed a lesson?</h3><p data-ru="Если есть уважительная причина, ментор или сама мисс Назима проведёт урок по вашей структуре." data-ky="Жүйөлүү себеп болсо, ментор же Назима эже өзү сиздин түзүлүш боюнча сабак өтөт.">With a good reason, a mentor or Ms. Nazima herself will lead a make-up lesson based on your structure.</p></div>
+      <div class="card hw"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></div><h3 data-ru="8. Поддержка" data-ky="8. Колдоо">8. Support</h3><p data-ru="Вопросы в WhatsApp или Telegram между уроками — помогаем и подсказываем, как расти." data-ky="Сабактардын ортосунда WhatsApp же Telegram аркылуу суроо бериңиз — жардам берип, кантип өсүүнү көрсөтөбүз.">Ask questions on WhatsApp or Telegram between lessons — we help you keep improving.</p></div>
     </div>
   </div>
 </section>
@@ -600,26 +685,26 @@
     <h2 data-ru="Каждый день — все навыки" data-ky="Күн сайын — бардык көндүмдөр">Every day, every skill</h2>
     <p class="lead" data-ru="Программу для каждого уровня составляет и ведёт мисс Назима. Каждый день — грамматика, словарь, чтение, аудирование и разговор." data-ky="Ар бир деңгээлдин программасын Назима эже өзү түзүп, алып барат. Күн сайын — грамматика, сөз байлыгы, окуу, угуу жана сүйлөө.">Ms. Nazima builds and leads the program for each level. Every day: grammar, vocabulary, reading, listening and speaking.</p>
     <div class="skills">
-      <div class="card skill"><div class="ic">🧩</div><h3 data-ru="Грамматика" data-ky="Грамматика">Grammar</h3><p data-ru="Новое правило — понятно и с примерами" data-ky="Жаңы эреже — түшүнүктүү жана мисалдар менен">A new rule, clear and with examples</p></div>
-      <div class="card skill"><div class="ic">🔤</div><h3 data-ru="Словарь" data-ky="Сөз байлыгы">Vocabulary</h3><p data-ru="Новые слова каждый день" data-ky="Күн сайын жаңы сөздөр">New words every day</p></div>
-      <div class="card skill"><div class="ic">📖</div><h3 data-ru="Чтение" data-ky="Окуу">Reading</h3><p data-ru="Тексты по вашему уровню" data-ky="Деңгээлиңизге ылайык тексттер">Texts at your level</p></div>
-      <div class="card skill"><div class="ic">🎧</div><h3 data-ru="Аудирование" data-ky="Угуу">Listening</h3><p data-ru="Живая английская речь" data-ky="Жандуу англис кебин угуу">Real spoken English</p></div>
-      <div class="card skill"><div class="ic">🎤</div><h3 data-ru="Разговор" data-ky="Сүйлөө">Speaking</h3><p data-ru="Говорим на каждом уроке" data-ky="Ар бир сабакта сүйлөйбүз">We speak in every lesson</p></div>
+      <div class="card skill"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg></div><h3 data-ru="Грамматика" data-ky="Грамматика">Grammar</h3><p data-ru="Новое правило — понятно и с примерами" data-ky="Жаңы эреже — түшүнүктүү жана мисалдар менен">A new rule, clear and with examples</p></div>
+      <div class="card skill"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l4-12 4 12M4.5 14h5"/><circle cx="16.5" cy="15" r="3"/><path d="M19.5 12v6"/></svg></div><h3 data-ru="Словарь" data-ky="Сөз байлыгы">Vocabulary</h3><p data-ru="Новые слова каждый день" data-ky="Күн сайын жаңы сөздөр">New words every day</p></div>
+      <div class="card skill"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></div><h3 data-ru="Чтение" data-ky="Окуу">Reading</h3><p data-ru="Тексты по вашему уровню" data-ky="Деңгээлиңизге ылайык тексттер">Texts at your level</p></div>
+      <div class="card skill"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div><h3 data-ru="Аудирование" data-ky="Угуу">Listening</h3><p data-ru="Живая английская речь" data-ky="Жандуу англис кебин угуу">Real spoken English</p></div>
+      <div class="card skill"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3 data-ru="Разговор" data-ky="Сүйлөө">Speaking</h3><p data-ru="Говорим на каждом уроке" data-ky="Ар бир сабакта сүйлөйбүз">We speak in every lesson</p></div>
     </div>
 
     <h2 style="margin-top:72px" data-ru="Как проходит урок" data-ky="Сабак кантип өтөт">How a lesson goes</h2>
     <div class="lsteps">
-      <div class="card lstep"><span class="n">1</span><div class="ic">🖥️</div><h3 data-ru="Презентация" data-ky="Презентация">Presentation</h3><p data-ru="Урок в формате презентации по авторской программе мисс Назимы." data-ky="Сабак Назима эженин авторлук программасы боюнча презентация форматында өтөт.">The lesson is taught as a presentation, using Ms. Nazima's own program.</p></div>
-      <div class="card lstep"><span class="n">2</span><div class="ic">💬</div><h3 data-ru="Практика" data-ky="Практика">Practice</h3><p data-ru="Сразу применяем: упражнения, вопросы и разговор." data-ky="Дароо колдонобуз: көнүгүүлөр, суроолор жана сүйлөшүү.">We use it right away: exercises, questions and speaking.</p></div>
-      <div class="card lstep"><span class="n">3</span><div class="ic">✅</div><h3 data-ru="Задания" data-ky="Тапшырмалар">Tasks</h3><p data-ru="Задания на каждый день — мисс Назима назначает и проверяет их сама." data-ky="Күн сайын тапшырмалар — Назима эже өзү берип, өзү текшерет.">Daily tasks, assigned and checked by Ms. Nazima herself.</p></div>
+      <div class="card lstep"><span class="n">1</span><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3 data-ru="Презентация" data-ky="Презентация">Presentation</h3><p data-ru="Урок в формате презентации по авторской программе мисс Назимы." data-ky="Сабак Назима эженин авторлук программасы боюнча презентация форматында өтөт.">The lesson is taught as a presentation, using Ms. Nazima's own program.</p></div>
+      <div class="card lstep"><span class="n">2</span><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></div><h3 data-ru="Практика" data-ky="Практика">Practice</h3><p data-ru="Сразу применяем: упражнения, вопросы и разговор." data-ky="Дароо колдонобуз: көнүгүүлөр, суроолор жана сүйлөшүү.">We use it right away: exercises, questions and speaking.</p></div>
+      <div class="card lstep"><span class="n">3</span><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3 data-ru="Задания" data-ky="Тапшырмалар">Tasks</h3><p data-ru="Задания на каждый день — мисс Назима назначает и проверяет их сама." data-ky="Күн сайын тапшырмалар — Назима эже өзү берип, өзү текшерет.">Daily tasks, assigned and checked by Ms. Nazima herself.</p></div>
     </div>
 
     <div class="gets">
       <div class="card get"><b>12</b><span data-ru="уроков в месяц (стандарт)" data-ky="айына сабак (стандарт)">lessons a month (standard)</span></div>
-      <div class="card get"><b>🖥️</b><span data-ru="авторская программа и презентации" data-ky="авторлук программа жана презентациялар">own program and presentations</span></div>
-      <div class="card get"><b>🎯</b><span data-ru="задания каждый день" data-ky="күн сайын тапшырмалар">tasks every day</span></div>
-      <div class="card get"><b>📈</b><span data-ru="тесты и отчёт о прогрессе" data-ky="тесттер жана өсүш отчёту">tests and progress report</span></div>
-      <div class="card get"><b>🎓</b><span data-ru="сертификат каждому ученику" data-ky="ар бир окуучуга сертификат">a certificate for every student</span></div>
+      <div class="card get"><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></b><span data-ru="авторская программа и презентации" data-ky="авторлук программа жана презентациялар">own program and presentations</span></div>
+      <div class="card get"><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></b><span data-ru="задания каждый день" data-ky="күн сайын тапшырмалар">tasks every day</span></div>
+      <div class="card get"><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></b><span data-ru="тесты и отчёт о прогрессе" data-ky="тесттер жана өсүш отчёту">tests and progress report</span></div>
+      <div class="card get"><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></b><span data-ru="сертификат каждому ученику" data-ky="ар бир окуучуга сертификат">a certificate for every student</span></div>
     </div>
   </div>
 </section>
@@ -645,55 +730,7 @@
 </section>
 
 <!-- SPIRIT GUIDES + RANKING -->
-<section class="spirit-sec" id="ranking">
-  <div class="wrap center">
-    <span class="eyebrow" data-ru="Помощники" data-ky="Колдоочулар">Support guides</span>
-    <h2 data-ru="Рейтинг, помощники и призы" data-ky="Рейтинг, колдоочулар жана сыйлыктар">Ranking, support guides and prizes</h2>
-    <p class="lead" data-ru="Выполняйте задания онлайн, набирайте баллы, поднимайтесь в рейтинге и выигрывайте призы." data-ky="Тапшырмаларды онлайн аткарып, упай топтоп, рейтингде көтөрүлүп, сыйлыктарды утуп алыңыз.">Finish tasks online, earn points, climb the ranking and win prizes.</p>
-    <div class="medals">
-      <div class="card medal-card t1"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#medal"/><text x="60" y="73" text-anchor="middle" class="mnum">1</text></svg><b data-ru="Уровень 1" data-ky="1-деңгээл">Level 1</b><span>0+ <span data-ru="баллов" data-ky="упай">points</span></span></div>
-      <div class="card medal-card t2"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#medal"/><text x="60" y="73" text-anchor="middle" class="mnum">2</text></svg><b data-ru="Уровень 2" data-ky="2-деңгээл">Level 2</b><span>500+ <span data-ru="баллов" data-ky="упай">points</span></span></div>
-      <div class="card medal-card t3"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#medal"/><text x="60" y="73" text-anchor="middle" class="mnum">3</text></svg><b data-ru="Уровень 3" data-ky="3-деңгээл">Level 3</b><span>1500+ <span data-ru="баллов" data-ky="упай">points</span></span></div>
-      <div class="card medal-card t4"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#medal"/><text x="60" y="73" text-anchor="middle" class="mnum">4</text></svg><b data-ru="Уровень 4" data-ky="4-деңгээл">Level 4</b><span>3000+ <span data-ru="баллов" data-ky="упай">points</span></span></div>
-      <div class="card medal-card t5"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#medal"/><text x="60" y="73" text-anchor="middle" class="mnum">5</text></svg><b data-ru="Уровень 5" data-ky="5-деңгээл">Level 5</b><span>5000+ <span data-ru="баллов" data-ky="упай">points</span></span></div>
-    </div>
 
-    <div class="prizes">
-      <div class="card prize p1"><div class="medal">🎁</div><h3 data-ru="Секретный приз" data-ky="Жашыруун сыйлык">Secret prize</h3><p data-ru="Для топ-3 рейтинга каждый месяц. Что внутри — узнаете на награждении." data-ky="Ай сайын рейтингдин топ-3 үчүн. Ичинде эмне бар — сыйлоодо билесиз.">For the top 3 in the ranking every month. What's inside? You'll find out at the award.</p></div>
-      <div class="card prize"><div class="medal">🏅</div><h3 data-ru="Номинации от учителя" data-ky="Мугалимдин номинациялары">Nominations by your teacher</h3><p data-ru="Каждый месяц преподаватель сама выбирает лучших в номинациях." data-ky="Ай сайын мугалим өзү номинациялар боюнча мыктыларды тандайт.">Every month the teacher chooses the best students in each nomination.</p></div>
-      <div class="card prize"><div class="medal">🎓</div><h3 data-ru="Сертификат каждому" data-ky="Ар бирине сертификат">A certificate for everyone</h3><p data-ru="Каждый ученик получает сертификат от учителя." data-ky="Ар бир окуучу мугалимден сертификат алат.">Every student gets a certificate from the teacher.</p></div>
-    </div>
-
-    <div class="rank-wrap">
-      <div class="card board">
-        <div class="head"><h3 style="margin:0" data-ru="Рейтинг группы" data-ky="Топтун рейтинги">Group ranking</h3><span class="ex" data-ru="Пример" data-ky="Үлгү">Example</span></div>
-        <table>
-          <thead><tr><th>#</th><th data-ru="Ученик" data-ky="Окуучу">Student</th><th data-ru="Баллы" data-ky="Упай">Points</th><th>🔥</th><th data-ru="Посещ." data-ky="Катышуу">Attend.</th></tr></thead>
-          <tbody>
-            <tr><td>🥇</td><td><span class="lvb t4">4</span>Aizat</td><td>3 120</td><td>28</td><td>100%</td></tr>
-            <tr><td>🥈</td><td><span class="lvb t3">3</span>Aibek</td><td>1 840</td><td>12</td><td>95%</td></tr>
-            <tr><td>🥉</td><td><span class="lvb t3">3</span>Saikal</td><td>1 610</td><td>9</td><td>92%</td></tr>
-            <tr><td>4</td><td><span class="lvb t2">2</span>Emir</td><td>930</td><td>5</td><td>88%</td></tr>
-            <tr><td>5</td><td><span class="lvb t1">1</span>Nurlan</td><td>420</td><td>3</td><td>80%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card noms">
-        <h3 data-ru="Номинации каждый месяц" data-ky="Ай сайын номинациялар">Nominations every month</h3>
-        <p style="color:var(--muted);font-size:15px" data-ru="Видим, кто лучший, и награждаем за рост и посещаемость." data-ky="Ким мыкты экенин көрүп, өсүш жана катышуу үчүн сыйлайбыз.">We see who is the best and reward growth and attendance.</p>
-        <div class="nomlist">
-          <div class="nom"><span>🏆</span><span data-ru="Ученик месяца" data-ky="Айдын окуучусу">Student of the Month</span></div>
-          <div class="nom"><span>🎤</span><span data-ru="Лучший спикер" data-ky="Мыкты сүйлөөчү">Best Speaker</span></div>
-          <div class="nom"><span>📈</span><span data-ru="Самый большой рост" data-ky="Эң чоң өсүш">Most Improved</span></div>
-          <div class="nom"><span>✅</span><span data-ru="Идеальная посещаемость" data-ky="Мыкты катышуу">Perfect Attendance</span></div>
-          <div class="nom"><span>🔥</span><span data-ru="Огонь без перерыва" data-ky="Үзгүлтүксүз от">Longest Fire Streak</span></div>
-          <div class="nom"><span>📝</span><span data-ru="Герой домашки" data-ky="Үй тапшырманын баатыры">Homework Hero</span></div>
-        </div>
-        <div class="lock"><span>🔒</span><span data-ru="Платформа с рейтингом, прогрессом, тестами и домашними заданиями открывается после оплаты." data-ky="Рейтинги, өсүшү, тесттери жана үй тапшырмалары бар платформа төлөгөндөн кийин ачылат.">The platform with ranking, progress, tests and homework opens after payment.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- TEACHER -->
 <section id="teacher">
@@ -711,8 +748,8 @@
           <div><b>🇺🇸</b><span data-ru="выпускница FLEX" data-ky="FLEX бүтүрүүчүсү">FLEX alumna</span></div>
         </div>
         <div class="certs">
-          <div class="cert"><span class="seal">🎓</span><div><b data-ru="Сертификат TESOL" data-ky="TESOL сертификаты">TESOL Certificate</b><span data-ru="Преподавание английского как иностранного" data-ky="Англис тилин чет тил катары окутуу">Teaching English to Speakers of Other Languages</span></div></div>
-          <div class="cert"><span class="seal">🇺🇸</span><div><b data-ru="Сертификат преподавателя (США)" data-ky="Мугалимдик сертификат (АКШ)">Teaching Certificate (USA)</b><span data-ru="Получен в Соединённых Штатах" data-ky="Америка Кошмо Штаттарында алынган">Earned in the United States</span></div></div>
+          <div class="cert"><span class="seal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><div><b data-ru="Сертификат TESOL" data-ky="TESOL сертификаты">TESOL Certificate</b><span data-ru="Преподавание английского как иностранного" data-ky="Англис тилин чет тил катары окутуу">Teaching English to Speakers of Other Languages</span></div></div>
+          <div class="cert"><span class="seal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><b data-ru="Сертификат преподавателя (США)" data-ky="Мугалимдик сертификат (АКШ)">Teaching Certificate (USA)</b><span data-ru="Получен в Соединённых Штатах" data-ky="Америка Кошмо Штаттарында алынган">Earned in the United States</span></div></div>
         </div>
       </div>
     </div>
@@ -774,7 +811,6 @@
   </div>
 </section>
 
-<div class="band"></div>
 <footer>
   <div class="wrap">
     <div>
@@ -1056,9 +1092,9 @@ const MISSION = [
   { type:"speak",  pts:30, q:"Record 30 seconds: describe your perfect evening in New York." }
 ];
 const MT = {
-  en:{ day:"Today's mission · Day 12", title:"A day in New York 🗽", choose:"Choose the right word", build:"Tap the words in the right order", speak:"Speaking task", check:"Check", reset:"Reset", rec:"🎙 I recorded it", good:(p)=>`Correct! +${p} points`, bad:"Not quite — try again", done:"Mission complete!", doneTxt:"Points go to your ranking. A new mission opens every day on the platform.", again:"Play again", join:"Join the course →" },
-  ru:{ day:"Миссия дня · День 12", title:"Один день в Нью-Йорке 🗽", choose:"Выберите правильное слово", build:"Нажмите слова в правильном порядке", speak:"Разговорное задание", check:"Проверить", reset:"Сбросить", rec:"🎙 Я записал(а)", good:(p)=>`Верно! +${p} баллов`, bad:"Не совсем — попробуйте ещё", done:"Миссия выполнена!", doneTxt:"Баллы идут в ваш рейтинг. Новая миссия открывается на платформе каждый день.", again:"Ещё раз", join:"Записаться на курс →" },
-  ky:{ day:"Күндүн миссиясы · 12-күн", title:"Нью-Йорктогу бир күн 🗽", choose:"Туура сөздү тандаңыз", build:"Сөздөрдү туура тартипте басыңыз", speak:"Сүйлөө тапшырмасы", check:"Текшерүү", reset:"Кайра баштоо", rec:"🎙 Жазып алдым", good:(p)=>`Туура! +${p} упай`, bad:"Туура эмес — дагы аракет кылыңыз", done:"Миссия аткарылды!", doneTxt:"Упайлар рейтингиңизге кошулат. Платформада күн сайын жаңы миссия ачылат.", again:"Кайра ойноо", join:"Курска жазылуу →" }
+  en:{ day:"Today's mission · Day 12", title:"A day in New York", choose:"Choose the right word", build:"Tap the words in the right order", speak:"Speaking task", check:"Check", reset:"Reset", rec:"I recorded it", good:(p)=>`Correct! +${p} points`, bad:"Not quite — try again", done:"Mission complete!", doneTxt:"Points go to your ranking. A new mission opens every day on the platform.", again:"Play again", join:"Join the course →" },
+  ru:{ day:"Миссия дня · День 12", title:"Один день в Нью-Йорке", choose:"Выберите правильное слово", build:"Нажмите слова в правильном порядке", speak:"Разговорное задание", check:"Проверить", reset:"Сбросить", rec:"Я записал(а)", good:(p)=>`Верно! +${p} баллов`, bad:"Не совсем — попробуйте ещё", done:"Миссия выполнена!", doneTxt:"Баллы идут в ваш рейтинг. Новая миссия открывается на платформе каждый день.", again:"Ещё раз", join:"Записаться на курс →" },
+  ky:{ day:"Күндүн миссиясы · 12-күн", title:"Нью-Йорктогу бир күн", choose:"Туура сөздү тандаңыз", build:"Сөздөрдү туура тартипте басыңыз", speak:"Сүйлөө тапшырмасы", check:"Текшерүү", reset:"Кайра баштоо", rec:"Жазып алдым", good:(p)=>`Туура! +${p} упай`, bad:"Туура эмес — дагы аракет кылыңыз", done:"Миссия аткарылды!", doneTxt:"Упайлар рейтингиңизге кошулат. Платформада күн сайын жаңы миссия ачылат.", again:"Кайра ойноо", join:"Курска жазылуу →" }
 };
 const ms = { i:0, pts:0, built:[], locked:false };
 function renderMission(){
@@ -1075,7 +1111,7 @@ function renderMission(){
         <div class="m-opts">${m.o.map((o,k)=>`<button class="m-opt" data-k="${k}">${o}</button>`).join("")}</div>`;
     } else if(m.type === "build"){
       const left = m.words.map((w,k)=>({w,k})).filter(x=>!ms.built.includes(x.k));
-      body = `<div class="m-type">${t.build} · +${m.pts}</div><div class="m-q">☕ Order a coffee</div>
+      body = `<div class="m-type">${t.build} · +${m.pts}</div><div class="m-q">Order a coffee</div>
         <div class="m-built">${ms.built.map(k=>`<button class="m-opt" data-rm="${k}">${m.words[k]}</button>`).join("")}</div>
         <div class="m-opts">${left.map(x=>`<button class="m-opt" data-add="${x.k}">${x.w}</button>`).join("")}</div>
         <div class="m-opts" style="margin-top:14px"><button class="btn btn-main" id="mCheck">${t.check}</button><button class="btn btn-line" id="mReset">${t.reset}</button></div>`;
@@ -1085,7 +1121,7 @@ function renderMission(){
     }
     body += `<div class="m-feed" id="mFeed"></div>`;
   }
-  box.innerHTML = `<div class="m-head"><div class="row"><div><small>${t.day}</small><h3>${t.title}</h3></div><div class="m-pts">⭐ ${ms.pts} / ${total}</div></div><div class="m-steps">${steps}</div></div><div class="m-body">${body}</div>`;
+  box.innerHTML = `<div class="m-head"><div class="row"><div><small>${t.day}</small><h3>${t.title}</h3></div><div class="m-pts">${ms.pts} / ${total}</div></div><div class="m-steps">${steps}</div></div><div class="m-body">${body}</div>`;
   const next = (pts)=>{ ms.locked = true; $("mFeed").className = "m-feed good"; $("mFeed").textContent = t.good(pts); setTimeout(()=>{ ms.pts += pts; ms.i++; ms.built = []; ms.locked = false; renderMission(); }, 900); };
   const wrong = ()=>{ $("mFeed").className = "m-feed bad"; $("mFeed").textContent = t.bad; };
   if($("mAgain")) $("mAgain").onclick = ()=>{ ms.i = 0; ms.pts = 0; ms.built = []; renderMission(); };
@@ -1101,8 +1137,149 @@ function renderMission(){
 }
 
 function renderAll(){ renderPrices(); renderSchedule(); renderTest(); renderMission(); tick(); }
-try{ const s = localStorage.getItem("tulpar-lang"); if(s && s !== "en") setLang(s); else renderAll(); }catch(e){ renderAll(); }
+(function(){ let s = "ky"; try{ s = localStorage.getItem("tulpar-lang") || "ky"; }catch(e){} if(s !== "en") setLang(s); else { document.querySelector('.lang button[data-lang="en"]').classList.add("on"); renderAll(); } })();
 setInterval(tick, 30000);
+</script>
+<script>
+/* Tulpar English intro "video" — 1280x720 stage, scenes animated by time t */
+(function(){
+const I={
+ mon:'<path d="M3 4h18v12H3zM8 20h8M12 16v4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+ flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
+ star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'
+};
+const ic=(n,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const T={
+ky:{eb:"TULPAR ENGLISH · ОНЛАЙН КУРС",h1:"Англис тилинде<br><em>ишенимдүү</em> сүйлөңүз",s1:"Нөлдөн Intermediate деңгээлине чейин — жеке программа менен.",
+ h2:"Сабак кантип өтөт",l1:"Презентация",l1s:"Жаңы тема — түшүнүктүү, мисалдар менен",l2:"Практика",l2s:"Дароо колдонобуз: суроо-жооп, сүйлөшүү",l3:"Тапшырмалар",l3s:"Күн сайын — мугалим өзү текшерет",
+ slide:"Бүгүнкү тема",q1:"Have you ever been abroad?",a1:"Yes, I have been to Turkey.",tk1:"Туура сөздү тандаңыз",tk2:"Сүйлөмдү түзүңүз",tk3:"1 мүнөт сүйлөңүз",
+ h3:"Жеке платформа",s3:"Үй тапшырма, рейтинг жана прогресс — бир жерде.",hi:"Салам, Айзат!",lv:"Pre-Intermediate",pts:"упай",st:"күн катары",sp:"Сүйлөө",gr:"Грамматика",vo:"Сөз байлыгы",hw:"Бүгүнкү миссия",
+ h4:"Сиз эмнеге жетесиз",g1:"Эркин сүйлөйсүз",g1s:"Жумушта, саякатта, күнүмдүк турмушта",g2:"Окуу жана иш",g2s:"Чет өлкөдө окуу, эл аралык жумуш",g3:"Экзамендерге даярдык",g3s:"Мектеп, ЖРТ, IELTSке негиз",
+ h5:"Мугалим: Назима эже",s5:"FLEX бүтүрүүчүсү · АКШда окуган",c1:"окуучу окуткан",c2:"TESOL сертификаты",c3:"АКШ мугалим сертификаты",c4:"жыл тажрыйба",
+ h6:"Биринчи кадамды бүгүн жасаңыз",s6:"Ушул жумада катталсаңыз — биринчи айга −10%",wa:"WhatsAppка жазуу",tg:"Telegram",site:"Сайттагы «Катталуу» баскычы"},
+ru:{eb:"TULPAR ENGLISH · ОНЛАЙН-КУРС",h1:"Говорите по-английски<br><em>уверенно</em>",s1:"С нуля до Intermediate — по личной программе.",
+ h2:"Как проходит урок",l1:"Презентация",l1s:"Новая тема — понятно и с примерами",l2:"Практика",l2s:"Сразу применяем: вопросы, разговор",l3:"Задания",l3s:"Каждый день — проверяет сам учитель",
+ slide:"Тема урока",q1:"Have you ever been abroad?",a1:"Yes, I have been to Turkey.",tk1:"Выберите правильное слово",tk2:"Соберите предложение",tk3:"Говорите 1 минуту",
+ h3:"Личная платформа",s3:"Домашка, рейтинг и прогресс — в одном месте.",hi:"Привет, Айзат!",lv:"Pre-Intermediate",pts:"баллов",st:"дней подряд",sp:"Говорение",gr:"Грамматика",vo:"Словарь",hw:"Миссия дня",
+ h4:"Чего вы достигнете",g1:"Свободно говорите",g1s:"На работе, в поездках, в жизни",g2:"Учёба и работа",g2s:"Учёба за рубежом, международная работа",g3:"Подготовка к экзаменам",g3s:"Школа, ОРТ, база для IELTS",
+ h5:"Учитель: Назима",s5:"Выпускница FLEX · училась в США",c1:"учеников",c2:"Сертификат TESOL",c3:"Сертификат учителя США",c4:"года опыта",
+ h6:"Сделайте первый шаг сегодня",s6:"Запишитесь на этой неделе — −10% на первый месяц",wa:"Написать в WhatsApp",tg:"Telegram",site:"Кнопка «Записаться» на сайте"},
+en:{eb:"TULPAR ENGLISH · ONLINE COURSE",h1:"Speak English<br>with <em>confidence</em>",s1:"From zero to Intermediate — with a personal program.",
+ h2:"How a lesson goes",l1:"Presentation",l1s:"A new topic, clear and with examples",l2:"Practice",l2s:"Use it right away: questions, speaking",l3:"Tasks",l3s:"Every day — checked by the teacher",
+ slide:"Today's topic",q1:"Have you ever been abroad?",a1:"Yes, I have been to Turkey.",tk1:"Choose the right word",tk2:"Build the sentence",tk3:"Speak for 1 minute",
+ h3:"Your own platform",s3:"Homework, ranking and progress — in one place.",hi:"Hi, Aizat!",lv:"Pre-Intermediate",pts:"points",st:"day streak",sp:"Speaking",gr:"Grammar",vo:"Vocabulary",hw:"Today's mission",
+ h4:"What you will achieve",g1:"Speak freely",g1s:"At work, when travelling, every day",g2:"Study and work",g2s:"Study abroad, international jobs",g3:"Exam preparation",g3s:"School exams, ORT, a base for IELTS",
+ h5:"Your teacher: Ms. Nazima",s5:"FLEX alumna · studied in the USA",c1:"students taught",c2:"TESOL certificate",c3:"US teaching certificate",c4:"years teaching",
+ h6:"Take the first step today",s6:"Sign up this week — 10% off your first month",wa:"Write on WhatsApp",tg:"Telegram",site:"Or press “Sign up” on the website"}};
+const A=(t,k='up')=>`data-at="${t}" data-k="${k}"`;
+const S=[
+ {d:4.6,h:L=>`<div class="tv-s tv-title">
+   <div class="tv-l"><div class="tv-eb" ${A(.2)}>${L.eb}</div><h1 ${A(.45)}>${L.h1}</h1><p ${A(.9)}>${L.s1}</p><div class="tv-rule" data-at="1.2" data-w="260"></div></div>
+   <div class="tv-r"><div class="tv-ladder">
+     <div class="tv-step" ${A(1.4)} style="height:120px"><b>A1</b><span>Beginner</span></div>
+     <div class="tv-step" ${A(1.7)} style="height:190px"><b>A2</b><span>Elementary</span></div>
+     <div class="tv-step" ${A(2.0)} style="height:260px"><b>A2+</b><span>Pre-Int.</span></div>
+     <div class="tv-step on" ${A(2.3)} style="height:340px"><b>B1</b><span>Intermediate</span></div>
+   </div></div></div>`},
+ {d:5.4,h:L=>`<div class="tv-s"><div class="tv-eb c" ${A(.1)}>TULPAR ENGLISH</div><h2 ${A(.25)}>${L.h2}</h2>
+   <div class="tv-cols">
+    <div class="tv-col" ${A(.7)}><div class="tv-n">1</div><div class="tv-ic">${ic('mon')}</div><h3>${L.l1}</h3><p>${L.l1s}</p>
+      <div class="tv-slide"><small>${L.slide}</small><b>Present Perfect</b><i>have / has + V3</i></div></div>
+    <div class="tv-col" ${A(1.5)}><div class="tv-n">2</div><div class="tv-ic">${ic('chat')}</div><h3>${L.l2}</h3><p>${L.l2s}</p>
+      <div class="tv-bub q" ${A(2.0,'fade')}>${L.q1}</div><div class="tv-bub a" ${A(2.5,'fade')}>${L.a1}</div></div>
+    <div class="tv-col" ${A(2.3)}><div class="tv-n">3</div><div class="tv-ic">${ic('check')}</div><h3>${L.l3}</h3><p>${L.l3s}</p>
+      <div class="tv-tk"><span data-chk="3.0"></span>${L.tk1}</div><div class="tv-tk"><span data-chk="3.5"></span>${L.tk2}</div><div class="tv-tk"><span data-chk="4.0"></span>${L.tk3}</div></div>
+   </div></div>`},
+ {d:5.2,h:L=>`<div class="tv-s tv-plat"><div class="tv-l n"><div class="tv-eb" ${A(.1)}>TULPAR ENGLISH</div><h2 class="l" ${A(.25)}>${L.h3}</h2><p ${A(.55)}>${L.s3}</p></div>
+   <div class="tv-win" ${A(.6,'rise')}><div class="tv-bar"><i></i><i></i><i></i><span>tulpar-english · platform</span></div>
+    <div class="tv-dash"><div class="tv-top"><b>${L.hi}</b><span class="tv-pill f">${ic('flame',18)} 28 ${L.st}</span><span class="tv-pill">${ic('star',18)} <em data-count="3120" data-at="1.2">0</em> ${L.pts}</span></div>
+     <div class="tv-cardrow"><div class="tv-card w"><small>${L.lv}</small><div class="tv-pb"><i data-at="1.3" data-w="62" data-u="%"></i></div>
+       <div class="tv-sk"><span>${L.sp}</span><div class="tv-pb s"><i data-at="1.8" data-w="72" data-u="%"></i></div></div>
+       <div class="tv-sk"><span>${L.gr}</span><div class="tv-pb s"><i data-at="2.0" data-w="80" data-u="%"></i></div></div>
+       <div class="tv-sk"><span>${L.vo}</span><div class="tv-pb s"><i data-at="2.2" data-w="66" data-u="%"></i></div></div></div>
+      <div class="tv-card"><small>${L.hw}</small><div class="tv-tk"><span data-chk="2.4"></span>${L.tk1}</div><div class="tv-tk"><span data-chk="2.9"></span>${L.tk2}</div><div class="tv-tk"><span data-chk="3.4"></span>${L.tk3}</div><div class="tv-plus" ${A(3.6,'pop')}>+100</div></div></div>
+    </div></div></div>`},
+ {d:5,h:L=>`<div class="tv-s"><div class="tv-eb c" ${A(.1)}>TULPAR ENGLISH</div><h2 ${A(.25)}>${L.h4}</h2>
+   <div class="tv-goals">
+    <div class="tv-goal" ${A(.7)}><div class="tv-ic">${ic('mic')}</div><h3>${L.g1}</h3><p>${L.g1s}</p></div>
+    <div class="tv-goal" ${A(1.1)}><div class="tv-ic">${ic('globe')}</div><h3>${L.g2}</h3><p>${L.g2s}</p></div>
+    <div class="tv-goal" ${A(1.5)}><div class="tv-ic">${ic('cap')}</div><h3>${L.g3}</h3><p>${L.g3s}</p></div>
+   </div>
+   <div class="tv-track" ${A(1.9,'fade')}><span>A1</span><div class="tv-pb t"><i data-at="2.1" data-w="100" data-u="%"></i></div><span class="b">B1</span></div></div>`},
+ {d:4.8,h:L=>`<div class="tv-s tv-teach"><div class="tv-av" ${A(.2,'pop')}>N</div><div class="tv-eb c" ${A(.4)}>TULPAR ENGLISH</div><h2 ${A(.5)}>${L.h5}</h2><p class="c" ${A(.8)}>${L.s5}</p>
+   <div class="tv-stats">
+    <div ${A(1.1)}><b><em data-count="1500" data-at="1.1">0</em>+</b><span>${L.c1}</span></div>
+    <div ${A(1.4)}><b>TESOL</b><span>${L.c2}</span></div>
+    <div ${A(1.7)}><b>USA</b><span>${L.c3}</span></div>
+    <div ${A(2.0)}><b><em data-count="3" data-at="2.0">0</em></b><span>${L.c4}</span></div>
+   </div></div>`},
+ {d:5,h:L=>`<div class="tv-s tv-cta"><div class="tv-logo" ${A(.1,'pop')}><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0E1A33"/><path d="M8 28c7-1 12-6 15-14 1 6-2 11-6 14 5-1 9-5 11-10 1 7-4 13-12 14-4 .5-7-1-8-4z" fill="#F2A516"/></svg><span>Tulpar English</span></div>
+   <h2 ${A(.4)}>${L.h6}</h2><div class="tv-off" ${A(.8,'pop')}>${L.s6}</div>
+   <div class="tv-btns"><span class="tv-b wa" ${A(1.3)}>${L.wa} · +1 240 357 1708</span><span class="tv-b tg" ${A(1.5)}>${L.tg} · @nozi1700</span></div><p class="c" ${A(1.9)}>${L.site}</p></div>`}
+];
+const TOTAL=S.reduce((a,s)=>a+s.d,0);
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function mount(stage,lang){ stage.__lang=lang; stage.__scene=-1; }
+function render(stage,t){
+ const L=T[stage.__lang]||T.ky; let acc=0,i=0; while(i<S.length-1&&t>=acc+S[i].d){acc+=S[i].d;i++;}
+ const tl=t-acc, d=S[i].d;
+ if(stage.__scene!==i){stage.innerHTML=S[i].h(L);stage.__scene=i;}
+ const fin=Math.min(1,tl/.35), fout=i===S.length-1?1:Math.min(1,(d-tl)/.35);
+ stage.firstElementChild.style.opacity=Math.min(fin,fout);
+ stage.querySelectorAll('[data-at]').forEach(e=>{const a=+e.dataset.at;
+   if(e.dataset.w){const p=ease((tl-a)/1.1);e.style.width=(+e.dataset.w*p)+(e.dataset.u||'px');return}
+   if(e.dataset.count){const p=ease((tl-a)/1.2);e.textContent=Math.round(+e.dataset.count*p).toLocaleString('ru-RU');return}
+   const p=ease((tl-a)/.6),k=e.dataset.k;e.style.opacity=p;
+   e.style.transform=k==='fade'?'none':k==='pop'?`scale(${.85+.15*p})`:k==='rise'?`translateY(${60*(1-p)}px)`:`translateY(${26*(1-p)}px)`;});
+ stage.querySelectorAll('[data-chk]').forEach(e=>e.classList.toggle('on',tl>=+e.dataset.chk));
+ return {scene:i,total:TOTAL};
+}
+window.TVID={T,S,TOTAL,mount,render};
+})();
+
+(function(){
+ const PAGES={home:["top","steps","how","teacher"],plans:["plans","schedule"],program:["program","homework"],tests:["tests"],signup:["signup","faq"]};
+ const pageOf=id=>{for(const k in PAGES) if(PAGES[k].includes(id)) return k; return "home"};
+ function show(id){
+   const pg=pageOf(id);
+   for(const k in PAGES) PAGES[k].forEach(x=>{const el=document.getElementById(x); if(el) el.classList.toggle("pg-off",k!==pg)});
+   document.querySelectorAll(".nav-links a[data-nav],.mnav a[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===pg));
+   const el=document.getElementById(id);
+   if(el && id!==PAGES[pg][0]) el.scrollIntoView(); else window.scrollTo(0,0);
+   if(window.__vp) window.__vp.visible(pg==="home");
+ }
+ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; const id=a.getAttribute("href").slice(1); if(!id) return;
+   e.preventDefault(); if(location.hash!=="#"+id) history.pushState(null,"","#"+id); show(id);});
+ window.addEventListener("popstate",()=>show(location.hash.slice(1)||"top"));
+ window.__showPage=show;
+ // video player
+ const box=document.getElementById("vplayer"), scr=document.getElementById("vpScreen"), st=document.getElementById("tvStage");
+ const prog=document.getElementById("vpProg"), bar=prog.querySelector("i"), tm=document.getElementById("vpTime");
+ const TOTAL=TVID.TOTAL, fmt=x=>{x=Math.floor(x);return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
+ let t=0, playing=false, last=0, shownOnce=false, onHome=true;
+ const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function fit(){st.style.transform="scale("+(scr.clientWidth/1280)+")"}
+ function draw(){TVID.render(st,Math.min(t,TOTAL-0.001)); bar.style.width=(t/TOTAL*100)+"%"; tm.textContent=fmt(t)+" / "+fmt(TOTAL)}
+ function loop(ts){ if(!playing) return; if(last) t+=(ts-last)/1000; last=ts; if(t>=TOTAL){t=TOTAL;playing=false;box.classList.add("paused");} draw(); if(playing) requestAnimationFrame(loop);}
+ function play(){ if(t>=TOTAL) t=0; playing=true; last=0; box.classList.remove("paused"); requestAnimationFrame(loop)}
+ function pause(){ playing=false; box.classList.add("paused")}
+ function toggle(){ playing?pause():play() }
+ scr.onclick=toggle; document.getElementById("vpPP").onclick=toggle;
+ prog.onclick=e=>{const r=prog.getBoundingClientRect(); t=Math.max(0,Math.min(TOTAL,(e.clientX-r.left)/r.width*TOTAL)); draw()};
+ window.addEventListener("resize",fit);
+ TVID.mount(st,(typeof lang!=="undefined"&&lang)||"ky"); fit(); t=reduce?4:0; draw(); box.classList.add("paused");
+ const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting&&!shownOnce&&!reduce&&onHome){shownOnce=true;play()} else if(!en.isIntersecting&&playing) pause()}),{threshold:.5});
+ io.observe(box);
+ window.__vp={visible(v){onHome=v; if(!v&&playing) pause(); if(v) setTimeout(fit,0)}, lang(l){TVID.mount(st,l); draw()}};
+ const _sl=setLang; setLang=function(l){_sl(l); window.__vp.lang(l)};
+ show(location.hash.slice(1)||"top");
+})();
 </script>
 </body>
 </html>

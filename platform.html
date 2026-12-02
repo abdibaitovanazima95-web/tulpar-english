@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpar English — Окуучунун платформасы (демо)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E1A33'/%3E%3Cpath d='M8 28c7-1 12-6 15-14 1 6-2 11-6 14 5-1 9-5 11-10 1 7-4 13-12 14-4 .5-7-1-8-4z' fill='%23F2A516'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1A33;--muted:#5B6478;--line:#ECEEF3;--bg:#F7F8FB;--brand:#1E3FAE;--brand-soft:#EEF2FD;--gold:#B7791F;--amber:#F2A516;--amber-soft:#FFF4DC;--green:#12A37F;--green-soft:#E3F6EF;--purple:#5B3FD1;--purple-soft:#F1EDFF;--r:18px;--shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;flex-shrink:0}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin:0 6px 18px}
+.logo svg{width:34px;height:34px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:700;color:var(--muted)}
+.nav a.on{background:var(--brand-soft);color:var(--brand)}
+.nav a:hover{color:var(--ink)}
+.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lang button{flex:1;border:none;background:#fff;font:800 13px Manrope;padding:10px 0;min-height:44px;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff}
+.demo{font-size:12px;color:var(--muted);text-align:center}
+main{padding:28px 32px 60px;max-width:1180px;width:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-family:Fraunces,serif;font-size:30px;font-weight:700}
+.top p{color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;font-weight:800;font-size:14px;background:#fff;border:1px solid var(--line)}
+.chip.fire{background:var(--amber-soft);border-color:#FBE3B0;color:#8A5A00}.chip.fire svg{color:#E8590C}
+.chip.pts svg{color:var(--amber)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1E3FAE,#5B7CFA);color:#fff;display:grid;place-items:center;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.card h2 .tag{margin-left:auto;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--amber-soft);color:#8A5A00}
+.c-level{grid-column:span 8;display:grid;grid-template-columns:1fr 190px;gap:10px;align-items:center;background:linear-gradient(135deg,#fff 40%,#F4F1FF)}
+.c-level .lvl{font-size:13px;font-weight:800;color:var(--purple);letter-spacing:.06em;text-transform:uppercase}
+.c-level h3{font-family:Fraunces,serif;font-size:28px;margin:4px 0 6px}
+.bar{height:12px;border-radius:99px;background:#EDEAF8;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5B7CFA,#7B5CE0)}
+.small{font-size:13.5px;color:var(--muted)}
+.path{display:flex;gap:6px;margin-top:14px}
+.path span{flex:1;height:6px;border-radius:99px;background:#E6E8EF}
+.path span.d{background:var(--purple)}
+.m-ilbirs{width:170px;height:170px;justify-self:center}
+.c-tip{grid-column:span 4;display:flex;flex-direction:column;background:linear-gradient(160deg,#FFF8EF,#fff 60%)}
+.c-tip .m-bugu{width:110px;height:126px;align-self:flex-end;margin-top:-8px}
+.c-tip q{font-family:Fraunces,serif;font-size:19px;font-weight:600;quotes:none;margin:6px 0}
+.c-hw{grid-column:span 7}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:none}
+.tick{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex-shrink:0;color:#fff}
+.task.done .tick{background:var(--green);border-color:var(--green)}
+.task.done .t{color:var(--muted);text-decoration:line-through}
+.task .t{flex:1;font-weight:700}
+.task .p{font-weight:800;color:var(--gold);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;font:800 15px Manrope;border:none;cursor:pointer;background:var(--brand);color:#fff;margin-top:14px}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.c-next{grid-column:span 5}
+.lesson{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--brand-soft)}
+.date{width:58px;height:58px;border-radius:14px;background:#fff;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1;flex-shrink:0}
+.date b{font-size:22px;color:var(--brand)}.date small{font-size:11px;color:var(--muted);text-transform:uppercase}
+.skills{margin-top:16px;display:grid;gap:10px}
+.sk{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.sk .b{height:8px;border-radius:99px;background:#EEF0F5;overflow:hidden}.sk .b i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.sk em{font-style:normal;color:var(--muted);text-align:right}
+.c-rank{grid-column:span 7}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 8px 10px}
+td{padding:11px 8px;border-top:1px solid var(--line);font-weight:700}
+tr.me td{background:var(--brand-soft)}
+tr.me td:first-child{border-radius:10px 0 0 10px}tr.me td:last-child{border-radius:0 10px 10px 0}
+.rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12px;color:#fff;font-weight:800;background:#C9CED8}
+.r1{background:linear-gradient(135deg,#F6C453,#C98A12)}.r2{background:linear-gradient(135deg,#DCE2EC,#7D8AA0)}.r3{background:linear-gradient(135deg,#E3A574,#8A4B22)}
+.who{display:flex;align-items:center;gap:10px}.who i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;background:#8E9AB0}
+.c-att{grid-column:span 5}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
+.days b{font-size:11px;color:var(--muted);font-weight:800}
+.days span{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:#F2F3F7;color:var(--muted)}
+.days span.y{background:var(--green-soft);color:var(--green)}
+.days span.n{background:#FDECEC;color:#C53030}
+.days span.t{outline:2px solid var(--brand);background:#fff;color:var(--brand)}
+.legend{display:flex;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lv-sec{margin-top:18px}
+.lv-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.lv-card{border-radius:18px;padding:18px 10px 16px;text-align:center;border:1px solid var(--line)}
+.lv-card svg{width:110px;height:100px;display:block;margin:0 auto 8px;transition:transform .25s}
+.lv-card:hover svg{transform:translateY(-4px) rotate(-3deg)}
+.lv-card b{display:block;font-size:17px}.lv-card>span{font-size:13px;color:var(--muted);font-weight:700}
+.lv-card.t1{background:#FFF6EA}.lv-card.t2{background:#FFF1E8}.lv-card.t3{background:#EEF4FF}.lv-card.t4{background:#FFF7DF}.lv-card.t5{background:#F3EEFF;border-color:#D8CCFF}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.prz{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.prz:first-of-type{border-top:none}
+.pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;color:#fff;background:linear-gradient(135deg,#1E3FAE,#5B7CFA)}.pi.g{background:linear-gradient(135deg,#F6C453,#E8590C)}
+.noms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.noms span{padding:12px 14px;border-radius:12px;background:#F7F8FB;font-weight:800;font-size:14px}
+.noms span:nth-child(1){background:#FFF4DC}.noms span:nth-child(2){background:#EEF2FD}.noms span:nth-child(3){background:#E3F6EF}.noms span:nth-child(4){background:#F3EEFF}.noms span:nth-child(5){background:#FFECE6}.noms span:nth-child(6){background:#EAF6FF}
+.lock{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.back{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;font-weight:800;color:var(--brand);background:var(--brand-soft);margin-top:10px}
+@media(max-width:1100px){.lv-row{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.lv-row{grid-template-columns:repeat(2,1fr)}.noms{grid-template-columns:1fr}}
+.mbar{display:none}
+@media(max-width:1100px){.c-level,.c-tip,.c-hw,.c-next,.c-rank,.c-att{grid-column:span 12}}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;border-right:none;border-bottom:1px solid var(--line)}
+ .nav,.demo{display:none}.logo{margin:0}.side-bottom{margin:0}.lang{width:150px}
+ main{padding:18px 16px 96px}
+ .c-level{grid-template-columns:1fr;position:relative}.c-level .m-ilbirs{position:absolute;right:12px;top:12px;width:78px;height:78px}.c-level h3,.c-level .lvl{padding-right:84px}
+ .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:9}
+ .mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--muted);padding:6px 0;min-height:48px}
+ .mbar a.on{color:var(--brand)}
+ .top h1{font-size:24px}
+}
+</style></head><body>
+<div class="app">
+<aside>
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0E1A33"/><path d="M8 28c7-1 12-6 15-14 1 6-2 11-6 14 5-1 9-5 11-10 1 7-4 13-12 14-4 .5-7-1-8-4z" fill="#F2A516"/></svg>Tulpar English</a>
+  <nav class="nav">
+    <a class="on" href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home"></span></a>
+    <a href="#hw"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span data-t="hw"></span></a>
+    <a href="#rank"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg><span data-t="rank"></span></a>
+    <a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><span data-t="lessons"></span></a>
+    <a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span data-t="cert"></span></a>
+  </nav>
+  <div class="side-bottom">
+    <a class="back" href="index.html" data-t="back"></a>
+    <a class="back" href="index.html#signup" style="background:#1FA855;color:#fff" data-t="signup"></a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="ky">KG</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+    <p class="demo" data-t="demo"></p>
+  </div>
+</aside>
+<main>
+  <div class="top">
+    <div><h1 data-t="hello"></h1><p data-t="sub"></p></div>
+    <div class="chips"><span class="chip fire"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><span data-t="streak"></span></span><span class="chip pts"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg> 3 120 <span data-t="pts"></span></span><span class="av">A</span></div>
+  </div>
+  <div class="grid">
+    <section class="card c-level">
+      <div>
+        <div class="lvl" data-t="lvl"></div>
+        <h3 data-t="lvlname"></h3>
+        <p class="small" data-t="lvlleft"></p>
+        <div class="bar"><i style="width:62%"></i></div>
+        <p class="small"><b style="color:var(--ink)">3 120</b> / 5 000</p>
+        <div class="path"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span></span></div>
+      </div>
+      <svg class="m-ilbirs" aria-hidden="true" viewBox="28 30 104 104">
+<g>
+ <circle cx="46" cy="50" r="16" fill="#DDE2EA" stroke="#9AA4B5" stroke-width="2.5"/><circle cx="114" cy="50" r="16" fill="#DDE2EA" stroke="#9AA4B5" stroke-width="2.5"/>
+ <circle cx="46" cy="50" r="8" fill="#F3B9C4"/><circle cx="114" cy="50" r="8" fill="#F3B9C4"/>
+ <ellipse cx="80" cy="88" rx="47" ry="43" fill="#E6EAF0" stroke="#9AA4B5" stroke-width="2.5"/>
+ <g fill="#6E7888">
+  <circle cx="62" cy="58" r="4"/><circle cx="70" cy="52" r="3"/><circle cx="96" cy="56" r="4"/><circle cx="88" cy="50" r="3"/><circle cx="80" cy="62" r="3.4"/>
+  <circle cx="42" cy="82" r="3.6"/><circle cx="46" cy="94" r="3"/><circle cx="118" cy="82" r="3.6"/><circle cx="114" cy="94" r="3"/>
+ </g>
+ <g fill="none" stroke="#6E7888" stroke-width="2.4"><circle cx="52" cy="70" r="5"/><circle cx="108" cy="70" r="5"/><circle cx="54" cy="114" r="4.5"/><circle cx="106" cy="114" r="4.5"/></g>
+ <ellipse cx="80" cy="108" rx="21" ry="15" fill="#FFFFFF"/>
+ <path d="M73 99 h14 l-7 8 z" fill="#F08DA0" stroke="#D96F84" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M80 107 v4 M80 111 q-5 5-9 1 M80 111 q5 5 9 1" fill="none" stroke="#4B5363" stroke-width="2.4" stroke-linecap="round"/>
+ <g stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"><path d="M58 106 l-18 -4 M58 111 l-18 2 M102 106 l18 -4 M102 111 l18 2"/></g>
+ <ellipse cx="63" cy="87" rx="10" ry="11" fill="#7FCFC1"/><ellipse cx="97" cy="87" rx="10" ry="11" fill="#7FCFC1"/>
+ <circle cx="64" cy="88" r="7" fill="#1B1E2B"/><circle cx="66.4" cy="85.4" r="2.5" fill="#fff"/><circle cx="98" cy="88" r="7" fill="#1B1E2B"/><circle cx="100.4" cy="85.4" r="2.5" fill="#fff"/><ellipse cx="50" cy="102" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/><ellipse cx="110" cy="102" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/>
+</g></svg>
+    </section>
+    <section class="card c-tip">
+      <h2 data-t="tiph"></h2>
+      <q data-t="tip"></q>
+      <p class="small" data-t="tipsub"></p>
+      <svg class="m-bugu" aria-hidden="true" viewBox="24 6 112 128">
+<g fill="none" stroke="#8A5A3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M60 56 L46 22 M50 34 L34 30 M47 26 L50 12"/>
+ <path d="M100 56 L114 22 M110 34 L126 30 M113 26 L110 12"/>
+</g>
+<g>
+ <ellipse cx="44" cy="70" rx="16" ry="9" transform="rotate(-25 44 70)" fill="#B9774A"/>
+ <ellipse cx="116" cy="70" rx="16" ry="9" transform="rotate(25 116 70)" fill="#B9774A"/>
+ <ellipse cx="44" cy="70" rx="9" ry="4.5" transform="rotate(-25 44 70)" fill="#F2C9B0"/>
+ <ellipse cx="116" cy="70" rx="9" ry="4.5" transform="rotate(25 116 70)" fill="#F2C9B0"/>
+ <path d="M80 50c24 0 33 18 31 40-2 24-15 40-31 40s-29-16-31-40c-2-22 7-40 31-40z" fill="#C7834F"/>
+ <ellipse cx="80" cy="113" rx="17" ry="14" fill="#F6E4D3"/>
+ <ellipse cx="80" cy="106" rx="7.5" ry="5" fill="#2A1C14"/>
+ <path d="M75 117q5 4 10 0" fill="none" stroke="#2A1C14" stroke-width="2.2" stroke-linecap="round"/>
+ <g fill="#F6E4D3"><circle cx="64" cy="64" r="2.4"/><circle cx="96" cy="62" r="2.4"/><circle cx="90" cy="70" r="1.8"/></g>
+ <circle cx="67" cy="86" r="7" fill="#1B1E2B"/><circle cx="69.4" cy="83.4" r="2.5" fill="#fff"/><circle cx="93" cy="86" r="7" fill="#1B1E2B"/><circle cx="95.4" cy="83.4" r="2.5" fill="#fff"/><ellipse cx="59" cy="100" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/><ellipse cx="101" cy="100" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/>
+</g></svg>
+    </section>
+    <section class="card c-hw" id="hw">
+      <h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span data-t="hwh"></span><span class="tag">+100</span></h2>
+      <div class="task done"><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><span class="t" data-t="t1"></span><span class="p">+25</span></div>
+      <div class="task done"><span class="tick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><span class="t" data-t="t2"></span><span class="p">+25</span></div>
+      <div class="task"><span class="tick"></span><span class="t" data-t="t3"></span><span class="p">+25</span></div>
+      <div class="task"><span class="tick"></span><span class="t" data-t="t4"></span><span class="p">+25</span></div>
+      <a class="btn" href="#" data-t="cont"></a>
+    </section>
+    <section class="card c-next">
+      <h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span data-t="nexth"></span></h2>
+      <div class="lesson"><div class="date"><small data-t="wed"></small><b>2</b></div><div><b data-t="ltopic"></b><p class="small" data-t="ltime"></p></div></div>
+      <div class="skills">
+        <div class="sk"><span data-t="s1"></span><span class="b"><i style="width:72%"></i></span><em>72%</em></div>
+        <div class="sk"><span data-t="s2"></span><span class="b"><i style="width:80%"></i></span><em>80%</em></div>
+        <div class="sk"><span data-t="s3"></span><span class="b"><i style="width:66%"></i></span><em>66%</em></div>
+        <div class="sk"><span data-t="s4"></span><span class="b"><i style="width:58%"></i></span><em>58%</em></div>
+        <div class="sk"><span data-t="s5"></span><span class="b"><i style="width:75%"></i></span><em>75%</em></div>
+      </div>
+    </section>
+    <section class="card c-rank" id="rank">
+      <h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg><span data-t="rankh"></span><span class="tag" data-t="ex"></span></h2>
+      <table><thead><tr><th>#</th><th data-t="student"></th><th data-t="ptsh"></th><th data-t="atth"></th></tr></thead><tbody>
+        <tr class="me"><td><span class="rk r1">1</span></td><td><span class="who"><i style="background:#1E3FAE">A</i>Aizat</span></td><td>3 120</td><td>100%</td></tr>
+        <tr><td><span class="rk r2">2</span></td><td><span class="who"><i style="background:#7B5CE0">A</i>Aibek</span></td><td>1 840</td><td>95%</td></tr>
+        <tr><td><span class="rk r3">3</span></td><td><span class="who"><i style="background:#12A37F">S</i>Saikal</span></td><td>1 610</td><td>92%</td></tr>
+        <tr><td><span class="rk">4</span></td><td><span class="who"><i style="background:#E8590C">E</i>Emir</span></td><td>930</td><td>88%</td></tr>
+        <tr><td><span class="rk">5</span></td><td><span class="who"><i>N</i>Nurlan</span></td><td>420</td><td>80%</td></tr>
+      </tbody></table>
+    </section>
+    <section class="card c-att">
+      <h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="atth2"></span></h2>
+      <div class="days" id="days"></div>
+      <div class="legend"><span><i style="background:#E3F6EF"></i><span data-t="ly"></span></span><span><i style="background:#FDECEC"></i><span data-t="ln"></span></span><span><i style="background:#F2F3F7"></i><span data-t="lo"></span></span></div>
+    </section>
+  </div>
+  <section class="card lv-sec" id="levels"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span data-t="lvh"></span></h2><p class="small" data-t="lvsub" style="margin:-6px 0 18px"></p><div class="lv-row"><div class="lv-card t1"><svg viewBox="0 14 160 126" aria-hidden="true">
+<path d="M56 60c-30-14-50 8-42 30 6 16 28 16 30 2 1-10-12-12-14-4" fill="none" stroke="#E8A93C" stroke-width="15" stroke-linecap="round"/>
+<path d="M104 60c30-14 50 8 42 30-6 16-28 16-30 2-1-10 12-12 14-4" fill="none" stroke="#E8A93C" stroke-width="15" stroke-linecap="round"/>
+<path d="M56 60c-30-14-50 8-42 30 6 16 28 16 30 2" fill="none" stroke="#F7CF6E" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 8"/>
+<path d="M104 60c30-14 50 8 42 30-6 16-28 16-30 2" fill="none" stroke="#F7CF6E" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 8"/>
+<ellipse cx="44" cy="84" rx="13" ry="7" transform="rotate(-20 44 84)" fill="#D9925A"/><ellipse cx="116" cy="84" rx="13" ry="7" transform="rotate(20 116 84)" fill="#D9925A"/>
+<path d="M80 52c22 0 34 16 34 38 0 24-15 40-34 40S46 114 46 90c0-22 12-38 34-38z" fill="#E7A86E"/>
+<path d="M66 58q14-8 28 0q-6 8-14 8t-14-8z" fill="#FFF3E3"/>
+<ellipse cx="80" cy="112" rx="19" ry="15" fill="#FFF3E3"/>
+<ellipse cx="80" cy="105" rx="7" ry="5" fill="#6B3E22"/>
+<path d="M73 116q7 6 14 0" fill="none" stroke="#6B3E22" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="67" cy="88" r="8" fill="#1B1E2B"/><circle cx="69.6" cy="85.2" r="3.0" fill="#fff"/><circle cx="64.6" cy="90.6" r="1.3" fill="#fff" opacity=".8"/><circle cx="93" cy="88" r="8" fill="#1B1E2B"/><circle cx="95.6" cy="85.2" r="3.0" fill="#fff"/><circle cx="90.6" cy="90.6" r="1.3" fill="#fff" opacity=".8"/><ellipse cx="56" cy="102" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/><ellipse cx="104" cy="102" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/></svg><b data-t="an1"></b><span><span data-t="lvn1"></span> · 0+ <span data-t="pts"></span></span></div><div class="lv-card t2"><svg viewBox="24 6 112 128" aria-hidden="true">
+<g fill="none" stroke="#8A5A3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M60 56 L46 22 M50 34 L34 30 M47 26 L50 12"/>
+ <path d="M100 56 L114 22 M110 34 L126 30 M113 26 L110 12"/>
+</g>
+<g>
+ <ellipse cx="44" cy="70" rx="16" ry="9" transform="rotate(-25 44 70)" fill="#B9774A"/>
+ <ellipse cx="116" cy="70" rx="16" ry="9" transform="rotate(25 116 70)" fill="#B9774A"/>
+ <ellipse cx="44" cy="70" rx="9" ry="4.5" transform="rotate(-25 44 70)" fill="#F2C9B0"/>
+ <ellipse cx="116" cy="70" rx="9" ry="4.5" transform="rotate(25 116 70)" fill="#F2C9B0"/>
+ <path d="M80 50c24 0 33 18 31 40-2 24-15 40-31 40s-29-16-31-40c-2-22 7-40 31-40z" fill="#C7834F"/>
+ <ellipse cx="80" cy="113" rx="17" ry="14" fill="#F6E4D3"/>
+ <ellipse cx="80" cy="106" rx="7.5" ry="5" fill="#2A1C14"/>
+ <path d="M75 117q5 4 10 0" fill="none" stroke="#2A1C14" stroke-width="2.2" stroke-linecap="round"/>
+ <g fill="#F6E4D3"><circle cx="64" cy="64" r="2.4"/><circle cx="96" cy="62" r="2.4"/><circle cx="90" cy="70" r="1.8"/></g>
+ <circle cx="67" cy="86" r="7" fill="#1B1E2B"/><circle cx="69.4" cy="83.4" r="2.5" fill="#fff"/><circle cx="93" cy="86" r="7" fill="#1B1E2B"/><circle cx="95.4" cy="83.4" r="2.5" fill="#fff"/><ellipse cx="59" cy="100" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/><ellipse cx="101" cy="100" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/>
+</g></svg><b data-t="an2"></b><span><span data-t="lvn2"></span> · 500+ <span data-t="pts"></span></span></div><div class="lv-card t3"><svg viewBox="24 30 112 106" aria-hidden="true">
+<path d="M38 70 L30 52 L48 60 Z" fill="#DDE8FF"/><path d="M122 70 L130 52 L112 60 Z" fill="#DDE8FF"/>
+<path d="M80 40c30 0 46 22 46 50 0 26-20 42-46 42S34 116 34 90c0-28 16-50 46-50z" fill="#FFFFFF" stroke="#BFD3FF" stroke-width="3"/>
+<path d="M80 40c22 0 36 12 42 30-12-8-26-10-42-10s-30 2-42 10c6-18 20-30 42-30z" fill="#7FA8FF"/>
+<g fill="#9DB3E0"><path d="M50 104q4 3 8 0q-4 5-8 0z"/><path d="M102 104q4 3 8 0q-4 5-8 0z"/><path d="M62 118q4 3 8 0q-4 5-8 0z"/><path d="M90 118q4 3 8 0q-4 5-8 0z"/><path d="M76 124q4 3 8 0q-4 5-8 0z"/></g>
+<circle cx="64" cy="84" r="12" fill="#FFE27A"/><circle cx="96" cy="84" r="12" fill="#FFE27A"/>
+<path d="M58 95 Q54 106 60 114" fill="none" stroke="#6F86B8" stroke-width="5" stroke-linecap="round"/><path d="M102 95 Q106 106 100 114" fill="none" stroke="#6F86B8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="64" cy="85" r="8" fill="#1B1E2B"/><circle cx="66.6" cy="82.2" r="3.0" fill="#fff"/><circle cx="61.6" cy="87.6" r="1.3" fill="#fff" opacity=".8"/><circle cx="96" cy="85" r="8" fill="#1B1E2B"/><circle cx="98.6" cy="82.2" r="3.0" fill="#fff"/><circle cx="93.6" cy="87.6" r="1.3" fill="#fff" opacity=".8"/>
+<path d="M72 96 Q80 92 88 96 Q86 106 80 112 Q74 106 72 96z" fill="#FFB938"/>
+<path d="M80 104 Q83 108 80 112" fill="none" stroke="#D98A0B" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="50" cy="100" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/><ellipse cx="110" cy="100" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/></svg><b data-t="an3"></b><span><span data-t="lvn3"></span> · 1500+ <span data-t="pts"></span></span></div><div class="lv-card t4"><svg viewBox="22 14 116 122" aria-hidden="true">
+<path d="M60 44 L52 26 L68 38 Z M80 40 L80 20 L88 38 Z M100 44 L108 26 L92 38 Z" fill="#F6B73C"/>
+<path d="M80 38c32 0 48 22 48 52 0 26-21 42-48 42S32 116 32 90c0-30 16-52 48-52z" fill="#8A5530"/>
+<path d="M80 38c22 0 36 10 44 26-14-6-30-6-44 2-14-8-30-8-44-2 8-16 22-26 44-26z" fill="#F6B73C"/>
+<ellipse cx="80" cy="112" rx="24" ry="16" fill="#B47A4C"/>
+<path d="M50 72q12-8 26 0M84 72q14-8 26 0" fill="none" stroke="#3E2414" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="64" cy="86" r="12" fill="#FFD66B"/><circle cx="96" cy="86" r="12" fill="#FFD66B"/>
+<circle cx="64" cy="87" r="8" fill="#1B1E2B"/><circle cx="66.6" cy="84.2" r="3.0" fill="#fff"/><circle cx="61.6" cy="89.6" r="1.3" fill="#fff" opacity=".8"/><circle cx="96" cy="87" r="8" fill="#1B1E2B"/><circle cx="98.6" cy="84.2" r="3.0" fill="#fff"/><circle cx="93.6" cy="89.6" r="1.3" fill="#fff" opacity=".8"/>
+<path d="M70 98 Q80 91 90 98 Q88 110 80 118 Q72 110 70 98z" fill="#FFC531"/>
+<path d="M80 108 Q85 113 80 118" fill="none" stroke="#C98A12" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="48" cy="104" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/><ellipse cx="112" cy="104" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/></svg><b data-t="an4"></b><span><span data-t="lvn4"></span> · 3000+ <span data-t="pts"></span></span></div><div class="lv-card t5"><svg viewBox="28 30 104 104" aria-hidden="true">
+<g>
+ <circle cx="46" cy="50" r="16" fill="#DDE2EA" stroke="#9AA4B5" stroke-width="2.5"/><circle cx="114" cy="50" r="16" fill="#DDE2EA" stroke="#9AA4B5" stroke-width="2.5"/>
+ <circle cx="46" cy="50" r="8" fill="#F3B9C4"/><circle cx="114" cy="50" r="8" fill="#F3B9C4"/>
+ <ellipse cx="80" cy="88" rx="47" ry="43" fill="#E6EAF0" stroke="#9AA4B5" stroke-width="2.5"/>
+ <g fill="#6E7888">
+  <circle cx="62" cy="58" r="4"/><circle cx="70" cy="52" r="3"/><circle cx="96" cy="56" r="4"/><circle cx="88" cy="50" r="3"/><circle cx="80" cy="62" r="3.4"/>
+  <circle cx="42" cy="82" r="3.6"/><circle cx="46" cy="94" r="3"/><circle cx="118" cy="82" r="3.6"/><circle cx="114" cy="94" r="3"/>
+ </g>
+ <g fill="none" stroke="#6E7888" stroke-width="2.4"><circle cx="52" cy="70" r="5"/><circle cx="108" cy="70" r="5"/><circle cx="54" cy="114" r="4.5"/><circle cx="106" cy="114" r="4.5"/></g>
+ <ellipse cx="80" cy="108" rx="21" ry="15" fill="#FFFFFF"/>
+ <path d="M73 99 h14 l-7 8 z" fill="#F08DA0" stroke="#D96F84" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M80 107 v4 M80 111 q-5 5-9 1 M80 111 q5 5 9 1" fill="none" stroke="#4B5363" stroke-width="2.4" stroke-linecap="round"/>
+ <g stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"><path d="M58 106 l-18 -4 M58 111 l-18 2 M102 106 l18 -4 M102 111 l18 2"/></g>
+ <ellipse cx="63" cy="87" rx="10" ry="11" fill="#7FCFC1"/><ellipse cx="97" cy="87" rx="10" ry="11" fill="#7FCFC1"/>
+ <circle cx="64" cy="88" r="7" fill="#1B1E2B"/><circle cx="66.4" cy="85.4" r="2.5" fill="#fff"/><circle cx="98" cy="88" r="7" fill="#1B1E2B"/><circle cx="100.4" cy="85.4" r="2.5" fill="#fff"/><ellipse cx="50" cy="102" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/><ellipse cx="110" cy="102" rx="7" ry="4.5" fill="#FF9DAE" opacity=".55"/>
+</g></svg><b data-t="an5"></b><span><span data-t="lvn5"></span> · 5000+ <span data-t="pts"></span></span></div></div></section>
+  <div class="grid2">
+    <section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6 4 7 7c.5 1.5 5 1 5 1zM12 8c2-4 6-4 5-1-.5 1.5-5 1-5 1z"/></svg><span data-t="przh"></span></h2>
+      <div class="prz"><span class="pi g"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6 4 7 7c.5 1.5 5 1 5 1zM12 8c2-4 6-4 5-1-.5 1.5-5 1-5 1z"/></svg></span><div><b data-t="p1"></b><p class="small" data-t="p1s"></p></div></div>
+      <div class="prz"><span class="pi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg></span><div><b data-t="p2"></b><p class="small" data-t="p2s"></p></div></div>
+      <div class="prz"><span class="pi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><b data-t="p3"></b><p class="small" data-t="p3s"></p></div></div></section>
+    <section class="card"><h2><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg><span data-t="nomh"></span></h2><div class="noms">
+      <span data-t="n1"></span><span data-t="n2"></span><span data-t="n3"></span><span data-t="n4"></span><span data-t="n5"></span><span data-t="n6"></span></div>
+      <p class="lock" data-t="lock"></p></section>
+  </div>
+</main>
+</div>
+<nav class="mbar"><a href="index.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="site"></span></a><a href="#hw"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span data-t="hw"></span></a><a href="#levels"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span data-t="lvs"></span></a><a href="#rank"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg><span data-t="rank"></span></a></nav>
+<script>
+const T={
+ky:{back:"← Сайтка кайтуу",signup:"Катталуу",site:"Сайт",lvs:"Деңгээлдер",lvh:"Деңгээлдер",lvsub:"Упай топтоп, Архардан Илбирске чейин көтөрүлүңүз.",an1:"Архар",an2:"Бугу",an3:"Шумкар",an4:"Бүркүт",an5:"Илбирс",lvn1:"1-деңгээл",lvn2:"2-деңгээл",lvn3:"3-деңгээл",lvn4:"4-деңгээл",lvn5:"5-деңгээл",przh:"Сыйлыктар",p1:"Жашыруун сыйлык",p1s:"Ай сайын рейтингдин топ-3 үчүн. Эмне экенин сыйлоодо билесиз.",p2:"Мугалимдин номинациялары",p2s:"Ай сайын мугалим өзү мыктыларды тандайт.",p3:"Ар бирине сертификат",p3s:"Ар бир окуучу мугалимден сертификат алат.",nomh:"Ай сайын номинациялар",n1:"Айдын окуучусу",n2:"Мыкты сүйлөөчү",n3:"Эң чоң өсүш",n4:"Мыкты катышуу",n5:"Үзгүлтүксүз от",n6:"Үй тапшырманын баатыры",lock:"Платформа төлөмдөн кийин ачылат. Бул бет — демо.",home:"Башкы бет",hw:"Үй тапшырма",rank:"Рейтинг",lessons:"Сабактар",cert:"Сертификат",demo:"Демо: платформа төлөмдөн кийин ачылат",hello:"Салам, Айзат!",sub:"Бүгүн да бир кадам алдыга.",streak:"28 күн катары",pts:"упай",lvl:"4-деңгээл · Pre-Intermediate",lvlname:"Илбирс деңгээлине чейин",lvlleft:"Дагы 1 880 упай — анан сиз эң жогорку деңгээлдесиз.",tiph:"Бугунун кеңеши",tip:"«I have been» — «мен ... бери» дегенди билдирет.",tipsub:"Мисал: I have been learning English for 2 years.",hwh:"Бүгүнкү миссия: Нью-Йорктогу бир күн",t1:"Туура сөздү тандаңыз",t2:"Сүйлөмдү туура түзүңүз",t3:"Угуп, жооп бериңиз",t4:"Сүйлөө: өзүңүз жөнүндө 1 мүнөт",cont:"Улантуу →",nexth:"Кийинки сабак",wed:"Бүгүн",ltopic:"Present Perfect: тажрыйба жөнүндө сүйлөйбүз",ltime:"19:00 · 60 мүн · шилтеме WhatsAppта",s1:"Сүйлөө",s2:"Грамматика",s3:"Сөз байлыгы",s4:"Угуу",s5:"Окуу",rankh:"Топтун рейтинги",ex:"Мисал",student:"Окуучу",ptsh:"Упай",atth:"Катышуу",atth2:"Ноябрда катышуу",ly:"Катышты",ln:"Калтырды",lo:"Сабак жок"},
+ru:{back:"← Вернуться на сайт",signup:"Записаться",site:"Сайт",lvs:"Уровни",lvh:"Уровни",lvsub:"Набирайте баллы и поднимайтесь от Архара до Илбирса.",an1:"Архар",an2:"Бугу",an3:"Шумкар",an4:"Беркут",an5:"Илбирс",lvn1:"Уровень 1",lvn2:"Уровень 2",lvn3:"Уровень 3",lvn4:"Уровень 4",lvn5:"Уровень 5",przh:"Призы",p1:"Секретный приз",p1s:"Для топ-3 рейтинга каждый месяц. Что внутри — узнаете на награждении.",p2:"Номинации от учителя",p2s:"Каждый месяц учитель сам выбирает лучших.",p3:"Сертификат каждому",p3s:"Каждый ученик получает сертификат от учителя.",nomh:"Номинации каждый месяц",n1:"Ученик месяца",n2:"Лучший спикер",n3:"Самый большой рост",n4:"Идеальная посещаемость",n5:"Огонь без перерыва",n6:"Герой домашки",lock:"Платформа открывается после оплаты. Эта страница — демо.",home:"Главная",hw:"Домашка",rank:"Рейтинг",lessons:"Уроки",cert:"Сертификат",demo:"Демо: платформа открывается после оплаты",hello:"Привет, Айзат!",sub:"Сегодня ещё на шаг вперёд.",streak:"28 дней подряд",pts:"баллов",lvl:"Уровень 4 · Pre-Intermediate",lvlname:"До уровня Илбирс",lvlleft:"Ещё 1 880 баллов — и вы на высшем уровне.",tiph:"Совет от Бугу",tip:"«I have been» — «я … уже (с какого-то времени)».",tipsub:"Пример: I have been learning English for 2 years.",hwh:"Миссия дня: один день в Нью-Йорке",t1:"Выберите правильное слово",t2:"Соберите предложение",t3:"Послушайте и ответьте",t4:"Говорение: 1 минута о себе",cont:"Продолжить →",nexth:"Следующий урок",wed:"Сегодня",ltopic:"Present Perfect: говорим об опыте",ltime:"19:00 · 60 мин · ссылка в WhatsApp",s1:"Говорение",s2:"Грамматика",s3:"Словарь",s4:"Аудирование",s5:"Чтение",rankh:"Рейтинг группы",ex:"Пример",student:"Ученик",ptsh:"Баллы",atth:"Посещ.",atth2:"Посещаемость в ноябре",ly:"Был(а)",ln:"Пропуск",lo:"Нет урока"},
+en:{back:"← Back to the website",signup:"Sign up",site:"Website",lvs:"Levels",lvh:"Levels",lvsub:"Earn points and climb from Arkhar to Ilbirs.",an1:"Arkhar",an2:"Bugu",an3:"Shumkar",an4:"Bürküt",an5:"Ilbirs",lvn1:"Level 1",lvn2:"Level 2",lvn3:"Level 3",lvn4:"Level 4",lvn5:"Level 5",przh:"Prizes",p1:"Secret prize",p1s:"For the top 3 every month. You find out what it is at the award.",p2:"Nominations by your teacher",p2s:"Every month the teacher picks the best students.",p3:"A certificate for everyone",p3s:"Every student gets a certificate from the teacher.",nomh:"Nominations every month",n1:"Student of the Month",n2:"Best Speaker",n3:"Most Improved",n4:"Perfect Attendance",n5:"Longest Fire Streak",n6:"Homework Hero",lock:"The platform opens after payment. This page is a demo.",home:"Home",hw:"Homework",rank:"Ranking",lessons:"Lessons",cert:"Certificate",demo:"Demo: the platform opens after payment",hello:"Hi, Aizat!",sub:"One more step forward today.",streak:"28-day streak",pts:"points",lvl:"Level 4 · Pre-Intermediate",lvlname:"On the way to Ilbirs",lvlleft:"1,880 more points and you reach the top level.",tiph:"Bugu's tip",tip:"\"I have been\" means something started in the past and is still going.",tipsub:"Example: I have been learning English for 2 years.",hwh:"Today's mission: a day in New York",t1:"Choose the right word",t2:"Build the sentence",t3:"Listen and answer",t4:"Speaking: 1 minute about yourself",cont:"Continue →",nexth:"Next lesson",wed:"Today",ltopic:"Present Perfect: talking about experience",ltime:"19:00 · 60 min · link in WhatsApp",s1:"Speaking",s2:"Grammar",s3:"Vocabulary",s4:"Listening",s5:"Reading",rankh:"Group ranking",ex:"Example",student:"Student",ptsh:"Points",atth:"Attend.",atth2:"Attendance in November",ly:"Attended",ln:"Missed",lo:"No lesson"}};
+const W={ky:["Дш","Шш","Шр","Бш","Жм","Иш","Жк"],ru:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],en:["Mo","Tu","We","Th","Fr","Sa","Su"]};
+function days(l){const el=document.getElementById('days');let h=W[l].map(d=>`<b>${d}</b>`).join('');
+ // Nov 2026 starts on Sunday; lessons Mon/Wed/Fri; one missed lesson
+ for(let i=0;i<6;i++)h+='<span style="visibility:hidden"></span>';
+ for(let d=1;d<=30;d++){const wd=(6+d-1)%7;const isLesson=[0,2,4].includes(wd);
+  const c=isLesson?(d===18?'n':'y'):'';h+=`<span class="${c}">${d}</span>`}
+ el.innerHTML=h}
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[l][e.dataset.t]||''});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));days(l);try{localStorage.setItem('tulpar-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let L='ky';try{L=localStorage.getItem('tulpar-lang')||'ky'}catch(e){} if(L==='kg')L='ky'; if(!T[L])L='ky';
+setLang(L);
+</script>
+</body></html>
